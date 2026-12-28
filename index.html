@@ -13,7 +13,55 @@ header{position:relative;padding:5px 7px 0}.date{font-size:clamp(15px,3.5vw,23px
 @media(min-width:700px){#normal{gap:16px}.weather{padding:16px}.news,.details{padding:16px}.place{min-width:125px}.umb,.air{width:40px;height:40px}.air{font-size:12px}.newsViewport{min-height:76px}}
 @media(max-width:360px){.sec{display:none}.weather{gap:5px}.weatherNow{gap:4px}.forecast{max-width:88px}.place{font-size:11px}.alerts{gap:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.weatherCredit{font-size:10px;color:#c3c3c3;text-align:right;margin:-6px 3px 0}.weatherCredit a{color:inherit;text-decoration:none}</style></head><body>
+.weatherCredit{font-size:10px;color:#c3c3c3;text-align:right;margin:-6px 3px 0}.weatherCredit a{color:inherit;text-decoration:none}
+/* Large portrait layout for the Toss Front smart display. */
+@media (orientation:portrait) {
+  #normal{max-width:100%;padding:clamp(14px,4vw,30px) clamp(12px,3.4vw,28px) max(84px,calc(64px + env(safe-area-inset-bottom)));gap:clamp(10px,2.5vw,22px)}
+  header{padding:4px 4px 6px;flex-shrink:0}
+  .date{font-size:clamp(18px,5vw,35px);line-height:1.4;max-width:75%;letter-spacing:-.04em}
+  .timeRow{margin:clamp(12px,2.7vw,22px) 0 4px;gap:0}
+  .clock{width:100%;align-items:flex-start;justify-content:flex-start;gap:clamp(7px,2.1vw,16px)}
+  .ampm{font-size:clamp(20px,5.5vw,39px);margin-top:.7em;flex-shrink:0}
+  .hm{font-size:clamp(65px,22vw,165px);line-height:1;letter-spacing:-.065em}
+  .sec{display:inline;font-size:clamp(15px,4.5vw,31px);margin-left:0;margin-top:.65em}
+  .alerts{position:absolute;top:1px;right:4px;gap:clamp(5px,1.4vw,12px)}
+  .umb,.air{width:clamp(30px,8.4vw,58px);height:clamp(30px,8.4vw,58px)}
+  .air{font-size:clamp(11px,2.7vw,18px)}
+  .weather{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:clamp(6px,1.7vw,14px);padding:clamp(12px,3.4vw,26px);min-height:0}
+  .place{grid-column:1/-1;min-width:0;font-size:clamp(18px,4.8vw,32px);line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+  .weatherNow{gap:clamp(8px,2.6vw,20px)}
+  .weatherIcon{width:clamp(58px,17vw,122px);height:clamp(45px,12.6vw,90px)}
+  .temp{font-size:clamp(40px,13vw,96px)}
+  .forecast{font-size:clamp(17px,4.6vw,30px);max-width:clamp(86px,26vw,200px);line-height:1.35;overflow-wrap:anywhere}
+  .range{font-size:.85em;margin-top:8px}
+  .weatherCredit{font-size:clamp(11px,2.6vw,16px);margin:-6px 3px 0}
+  .news{flex:1 0 auto;min-height:clamp(150px,24vh,285px);padding:clamp(12px,3.5vw,28px);gap:clamp(8px,2.6vw,20px)}
+  .label{font-size:clamp(18px,4.8vw,32px)}
+  .newsViewport{min-height:0;display:flex;align-items:center;overflow:visible}
+  .newsLink{width:100%}
+  .headline{font-size:clamp(21px,5.6vw,39px);line-height:1.45;font-weight:500}
+  .newsFoot{font-size:clamp(12px,3.1vw,20px);gap:8px;flex-wrap:wrap}
+  .details{margin:0;padding:clamp(12px,3vw,24px);min-height:clamp(75px,11vh,135px);align-items:center;gap:6px}
+  .metric{gap:8px;padding:2px 3px}
+  .metric span{font-size:clamp(15px,3.8vw,25px)}
+  .metric strong{font-size:clamp(24px,6.6vw,44px)}
+  .airInfo{font-size:clamp(13px,3vw,19px)}
+  #gear{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));width:44px;height:44px}
+  .bottomControls{bottom:calc(14px + env(safe-area-inset-bottom));gap:6px}
+  .bottomControls button{font-size:clamp(12px,3.3vw,20px);padding:11px clamp(9px,2.6vw,19px)}
+  #sleepClock{font-size:clamp(90px,24vw,245px)}
+  #sleepWeather{font-size:clamp(17px,4.5vw,29px)}
+  .return-btn{font-size:clamp(13px,3.4vw,22px)}
+}
+/* Avoid overflow on especially narrow portrait screens. */
+@media (orientation:portrait) and (max-width:360px) {
+  .date{font-size:clamp(16px,4.6vw,20px);max-width:70%}
+  .hm{font-size:20vw}.clock{gap:7px}.sec{font-size:15px}
+  .temp{font-size:11.5vw}.weatherIcon{width:15vw}.weatherNow{gap:6px}
+  .forecast{max-width:26vw;font-size:15px}.range{font-size:12px}
+  .bottomControls button{padding:10px 8px}
+}
+</style></head><body>
 <div id="sky"></div><canvas id="particles"></canvas>
 <main id="normal">
 <header><div id="date" class="date"></div><div class="timeRow"><div class="clock"><span class="ampm" id="ampm"></span><span class="hm" id="hm"></span><span class="sec" id="sec"></span></div><div class="alerts"><img id="umbrella" class="umb" hidden src="data:image/webp;base64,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" alt="우산 필요" title="오늘 비 또는 많은 눈 예보"><button id="airBadge" class="air" data-grade="unknown" hidden aria-label="미세먼지 정보">AIR</button></div></div></header>
