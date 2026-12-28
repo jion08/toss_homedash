@@ -1,437 +1,113 @@
 <!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<title>Home Dashboard</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>Jion Dashboard</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
-*{box-sizing:border-box}
-html,body{
-  margin:0;width:100%;height:100%;background:#000;color:#fff;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",Pretendard,Arial,sans-serif;
-  overflow-x:hidden;
-  overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
-  touch-action:pan-y;
-}
-body{
-  background:#000;
-  min-height:100%;
-}
-
-#normal{
-  width:100%;min-height:100vh;
-  padding:clamp(22px,4vw,64px);
-  display:grid;
-  grid-template-rows:auto 1fr auto;
-  gap:28px;
-  background:#000
-}
-.top{display:flex;justify-content:space-between;align-items:flex-start}
-.brand{color:#777;letter-spacing:.18em;font-size:clamp(14px,1.3vw,20px)}
-.date{color:#aaa;text-align:right;font-size:clamp(16px,1.8vw,28px);line-height:1.5}
-.center{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(330px,38vw);
-  gap:40px;
-  align-items:center;
-  min-height:0;
-}
-.clock{
-  font-size:clamp(92px,16vw,235px);
-  font-weight:700;
-  letter-spacing:-.065em;
-  line-height:.92;
-  white-space:nowrap;
-  font-variant-numeric:tabular-nums;
-}
-.sec{
-  display:inline-block;
-  font-size:.24em;
-  color:#3c3c3c;
-  vertical-align:top;
-  margin-left:.28em;
-  margin-top:.10em;
-  letter-spacing:0;
-  font-weight:500;
-}
-.sub{margin-top:24px;color:#777;font-size:clamp(17px,1.7vw,28px)}
-.card{
-  padding:26px 28px;border:1px solid #1b1b1b;
-  border-radius:26px;background:#080808;margin-bottom:18px
-}
-.label{color:#666;font-size:13px;letter-spacing:.18em;margin-bottom:18px}
-.temp{font-size:64px;font-weight:700}
-.desc{color:#bbb;font-size:22px}
-.meta{color:#666;margin-top:12px;font-size:14px;line-height:1.6}
-.headline{
-  font-family:"Noto Sans KR",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-size:clamp(24px,2.2vw,36px);
-  font-weight:600;
-  letter-spacing:-.025em;
-  line-height:1.42;
-  min-height:118px;
-  display:flex;
-  align-items:center;
-  opacity:1;
-  transform:translateY(0);
-  transition:opacity .42s ease, transform .42s cubic-bezier(.22,1,.36,1);
-  will-change:opacity,transform;
-}
-.headline.is-changing{
-  opacity:0;
-  transform:translateY(10px);
-}
-.source{
-  color:#555;
-  margin-top:16px;
-  font-size:13px;
-  transition:opacity .35s ease;
-}
-.source.is-changing{opacity:0}
-.bottom{
-  display:flex;justify-content:space-between;align-items:center;
-  color:#444;font-size:13px
-}
-.btn{
-  border:1px solid #222;background:#080808;color:#777;
-  border-radius:999px;padding:10px 15px;cursor:pointer
-}
-.btn:hover{color:#fff;border-color:#444}
-
-/* 일반 화면 하단 수면모드 호버 버튼 */
-.sleep-hover-zone{
-  position:fixed;
-  left:50%;
-  bottom:14px;
-  transform:translateX(-50%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  z-index:20;
-}
-.sleep-hover-btn{
-  border:1px solid #242424;
-  background:rgba(8,8,8,.94);
-  color:#777;
-  border-radius:999px;
-  padding:9px 16px;
-  font-size:13px;
-  cursor:pointer;
-  transition:.2s;
-  box-shadow:0 6px 24px rgba(0,0,0,.35);
-}
-.sleep-hover-btn:hover{color:#fff;border-color:#444}
-
-/* 수면모드 */
-#sleep{
-  display:none;width:100%;height:100%;
-  background:#000;align-items:center;justify-content:center;
-  position:relative
-}
-.sleepwrap{text-align:center;transform:translateY(-2vh)}
-#sleepClock{
-  color:#2d2d2d;
-  font-size:clamp(88px,18vw,245px);
-  font-weight:200;
-  letter-spacing:-.045em;
-  line-height:1;
-  font-variant-numeric:tabular-nums
-}
-#sleepWeather{
-  margin-top:22px;color:#242424;
-  font-size:clamp(13px,1.3vw,20px);
-  font-weight:300
-}
-.return-wrap{
-  position:fixed;
-  left:50%;
-  bottom:14px;
-  transform:translateX(-50%);
-  z-index:20;
-}
-.return-btn{
-  border:1px solid #2d2d2d;
-  background:#090909;
-  color:#2d2d2d;
-  font-size:12px;
-  font-weight:400;
-  padding:9px 16px;
-  border-radius:999px;
-  cursor:pointer;
-  transition:.2s;
-}
-.return-btn:hover{
-  color:#4a4a4a;
-  border-color:#4a4a4a;
-  background:#0d0d0d;
-}
-
-@media(max-width:900px){
-  #normal{
-    height:auto;
-    min-height:100vh;
-    padding-bottom:90px;
-  }
-  .center{grid-template-columns:1fr;align-items:start}
-  .clock{font-size:24vw}
-  .card{margin-bottom:16px}
-}
-</style>
-
-<style>
-  button{-webkit-tap-highlight-color:transparent}
-  .card{touch-action:pan-y}
-  #normal{overscroll-behavior-y:contain}
-</style>
-
-</head>
-<body>
-
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#fff;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;touch-action:pan-y}body{overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #ddd;outline-offset:4px}[hidden]{display:none!important}
+#sky{position:fixed;inset:0;z-index:0;background:#090e18;transition:background 1.5s}#sky:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.28) 56%,rgba(0,0,0,.65));pointer-events:none}#particles{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#normal{position:relative;z-index:2;min-height:100vh;min-height:100dvh;max-width:900px;margin:auto;padding:clamp(18px,4vw,38px) clamp(14px,4vw,36px) 96px;display:flex;flex-direction:column;gap:12px}
+header{position:relative;padding:5px 7px 0}.date{font-size:clamp(15px,3.5vw,23px);font-weight:400;letter-spacing:-.035em;color:#f4f4f4;text-shadow:0 1px 8px #0008}.timeRow{display:flex;align-items:center;gap:clamp(8px,2vw,18px);margin:7px 0 3px;flex-wrap:nowrap}.clock{display:flex;align-items:flex-start;gap:9px;white-space:nowrap;min-width:0;font-variant-numeric:tabular-nums;font-family:Arial,"Noto Sans KR",sans-serif}.ampm{font-size:clamp(16px,4vw,30px);margin-top:.55em;font-weight:500}.hm{font-size:clamp(40px,13.3vw,105px);font-weight:400;letter-spacing:-.065em;line-height:1.05}.sec{font-size:clamp(11px,3vw,21px);margin-left:3px;margin-top:.65em;color:#d3d3d3;font-weight:400}.alerts{display:flex;gap:8px;align-items:center;margin-left:auto;flex-shrink:0}.umb{height:30px;width:30px;border-radius:50%;object-fit:cover;display:block}.air{border:0;border-radius:50%;width:29px;height:29px;font-size:10px;color:#191919;font-weight:800;padding:0;box-shadow:0 1px 6px #0004}.air[data-grade="0"]{background:#68c8ed}.air[data-grade="1"]{background:#5fca92}.air[data-grade="2"]{background:#ffcf61}.air[data-grade="3"]{background:#f36350}.air[data-grade="unknown"]{background:#888;color:#222}
+.panel{background:rgba(36,36,36,.69);box-shadow:0 1px 12px #0002;border:1px solid #ffffff0c;border-radius:3px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.weather{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 9px;min-height:68px}.place{font-size:clamp(12px,3.25vw,20px);font-weight:500;white-space:nowrap}.weatherNow{display:flex;align-items:center;gap:8px;min-width:0}.weatherIcon{width:clamp(40px,12vw,70px);height:clamp(32px,9vw,52px);object-fit:contain;flex-shrink:0}.temp{font-size:clamp(25px,8.5vw,56px);font-weight:400;white-space:nowrap;letter-spacing:-.04em;line-height:1.05}.forecast{text-align:right;min-width:0;max-width:126px;font-size:clamp(11px,2.8vw,17px);line-height:1.45}.range{font-variant-numeric:tabular-nums;white-space:nowrap;color:#eee;margin-top:4px}.news{padding:10px 10px 8px;min-height:112px;display:grid;grid-template-rows:auto 1fr auto;gap:7px}.label{font-size:clamp(12px,3.2vw,19px);color:#b2b2b2;letter-spacing:-.02em}.newsViewport{position:relative;min-height:56px;overflow:hidden}.headline{font-size:clamp(15px,4vw,25px);line-height:1.5;letter-spacing:-.025em;font-weight:400;word-break:keep-all;overflow-wrap:anywhere;margin:0;transition:opacity .32s ease,transform .32s ease}.headline.out{opacity:0;transform:translateY(-9px)}.headline.in{opacity:0;transform:translateY(9px);transition:none}.newsFoot{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;color:#bbb;font-size:clamp(10px,2.3vw,14px)}#newsUpdated{font-size:.85em;color:#999}.newsLink{color:inherit;text-decoration:none}.newsLink:active{opacity:.7}.details{margin-top:4px;padding:12px 10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.metric{display:flex;flex-direction:column;gap:6px;padding:3px 4px}.metric span{color:#b8b8b8;font-size:12px}.metric strong{font-size:clamp(15px,4.2vw,23px);font-weight:500}.airInfo{font-size:11px;color:#ccc;margin:0 8px;line-height:1.45}
+#gear{position:fixed;z-index:5;right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:42px;height:42px;border:0;background:#1118;color:#eee;border-radius:50%;font-size:29px;line-height:1;opacity:0;pointer-events:none;transition:opacity .25s}#gear.visible,#gear:focus-visible{opacity:1;pointer-events:auto}.bottomControls{position:fixed;z-index:4;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}.bottomControls button{border:1px solid #7778;background:#0a0a0ab5;color:#d0d0d0;border-radius:999px;padding:10px 17px;font-size:13px}
+#sleep{position:fixed;inset:0;z-index:8;background:#000;display:flex;align-items:center;justify-content:center}.sleepwrap{text-align:center;transform:translateY(-2vh)}#sleepClock{color:#888888;font-family:Roboto,Arial,sans-serif;font-size:clamp(88px,18vw,245px);font-weight:300;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}#sleepWeather{margin-top:22px;color:#777777;font-size:clamp(13px,1.3vw,20px);font-weight:300}.return-btn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #777777;background:#090909;color:#888888;font-size:12px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+#settings{position:fixed;inset:0;z-index:10;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(12px)}.settingsCard{width:min(100%,460px);max-height:90vh;overflow:auto;background:#151515;border:1px solid #343434;border-radius:18px;padding:20px;box-shadow:0 10px 60px #0008}.settingsHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.settingsHead h2{margin:0;font-size:22px}.settingsHead button{background:transparent;border:0;color:#ddd;font-size:25px}.setting{border-top:1px solid #2e2e2e;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}.setting input[type=checkbox]{width:20px;height:20px;accent-color:#bbb}.setting select,.locationInput{background:#222;border:1px solid #444;border-radius:7px;color:white;padding:9px;max-width:100%}.locationInput{width:100%;margin:5px 0}.locationSearch{display:flex;gap:7px}.locationSearch button,.actions button{background:#292929;color:#fff;border:1px solid #454545;border-radius:8px;padding:10px;white-space:nowrap}#results button{display:block;width:100%;text-align:left;margin-top:5px;background:#242424;color:#eee;border:1px solid #383838;border-radius:7px;padding:8px}.muted{color:#999;font-size:12px;line-height:1.5}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}.actions .primary{background:#e0e0e0;color:#111}
+@media(min-width:700px){#normal{gap:16px}.weather{padding:16px}.news,.details{padding:16px}.place{min-width:125px}.umb,.air{width:40px;height:40px}.air{font-size:12px}.newsViewport{min-height:76px}}
+@media(max-width:360px){.sec{display:none}.weather{gap:5px}.weatherNow{gap:4px}.forecast{max-width:88px}.place{font-size:11px}.alerts{gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.weatherCredit{font-size:10px;color:#c3c3c3;text-align:right;margin:-6px 3px 0}.weatherCredit a{color:inherit;text-decoration:none}</style></head><body>
+<div id="sky"></div><canvas id="particles"></canvas>
 <main id="normal">
-  <div class="top">
-    <div class="brand">HOME DASHBOARD</div>
-    <div class="date" id="date"></div>
-  </div>
-
-  <div class="center">
-    <div>
-      <div class="clock">
-        <span id="hm">00:00</span><span class="sec" id="sec">00</span>
-      </div>
-      <div class="sub" id="greet"></div>
-    </div>
-
-    <div>
-      <div class="card">
-        <div class="label">WEATHER</div>
-        <div class="temp" id="temp">--°</div>
-        <div class="desc" id="desc">날씨 불러오는 중</div>
-        <div class="meta" id="meta"></div>
-      </div>
-
-      <div class="card">
-        <div class="label">LATEST HEADLINES</div>
-        <div class="headline" id="headline">뉴스를 불러오는 중...</div>
-        <div class="source" id="source">Google News</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="bottom">
-    <span id="status">날씨 · 뉴스 자동 갱신</span>
-    <button class="btn" id="fs">전체화면</button>
-  </div>
+<header><div id="date" class="date"></div><div class="timeRow"><div class="clock"><span class="ampm" id="ampm"></span><span class="hm" id="hm"></span><span class="sec" id="sec"></span></div><div class="alerts"><img id="umbrella" class="umb" hidden src="data:image/webp;base64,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" alt="우산 필요" title="오늘 비 또는 많은 눈 예보"><button id="airBadge" class="air" data-grade="unknown" hidden aria-label="미세먼지 정보">AIR</button></div></div></header>
+<section class="panel weather"><div class="place">날씨 <span id="place">다산1동</span></div><div class="weatherNow"><img class="weatherIcon" id="weatherIcon" alt="" src="https://gvs.weathernews.jp/onebox/img/wxicon/999.png"><span id="temp" class="temp">--°C</span></div><div class="forecast"><div id="desc">조회 중</div><div class="range"><span id="high">↑--°</span>　<span id="low">↓--°</span></div></div></section>
+<div class="weatherCredit">날씨: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 아이콘: Weathernews</div>
+<section class="panel news"><div class="label">헤드라인</div><div class="newsViewport"><a id="newsLink" class="newsLink" target="_blank" rel="noopener noreferrer"><p id="headline" class="headline">뉴스를 불러오는 중…</p></a></div><div class="newsFoot"><span id="newsUpdated"></span><span id="source"></span></div></section>
+<section class="panel details"><div class="metric"><span>체감온도</span><strong id="feels">--°</strong></div><div class="metric"><span>습도</span><strong id="humidity">--%</strong></div><div class="metric"><span>강수확률</span><strong id="pop">--%</strong></div></section>
+<p class="airInfo" id="airInfo" hidden></p>
+<div class="bottomControls"><button id="manualSleep">수면모드</button><button id="full">전체화면</button><button id="installApp" hidden>앱 설치</button></div>
 </main>
-
-<div class="sleep-hover-zone" id="sleepHoverZone">
-  <button class="sleep-hover-btn" id="manualSleepBtn">수면모드</button>
-</div>
-
-<main id="sleep">
-  <div class="sleepwrap">
-    <div id="sleepClock">00:00</div>
-    <div id="sleepWeather">--° · 날씨 불러오는 중</div>
-  </div>
-  <div class="return-wrap">
-    <button class="return-btn" id="returnNormalBtn">기존 모드로 돌아가기</button>
-  </div>
-</main>
-
+<button id="gear" aria-label="설정">⚙</button>
+<section id="sleep" hidden><div class="sleepwrap"><div id="sleepClock">00:00</div><div id="sleepWeather">--° · 날씨 불러오는 중</div></div><button class="return-btn" id="returnNormal">기존 모드로 돌아가기</button></section>
+<section id="settings" hidden role="dialog" aria-modal="true" aria-label="설정"><div class="settingsCard"><div class="settingsHead"><h2>설정</h2><button id="close" aria-label="닫기">×</button></div><div class="setting"><span>날씨 지역</span><strong id="chosenPlace">다산1동</strong></div><div class="locationSearch"><input id="location" class="locationInput" placeholder="지역 검색 (예: 남양주, 서울)" autocomplete="off"><button id="search">검색</button></div><div id="results"></div><div class="actions"><button id="defaultLoc">다산1동</button><button id="gps">현재 위치</button></div><p class="muted" id="locationStatus">위치 검색은 도시 단위일 수 있습니다.</p>
+<div class="setting"><label for="newsMinutes">뉴스 업데이트</label><select id="newsMinutes"><option value="5">5분</option><option value="15">15분</option><option value="30">30분</option><option value="60">60분</option></select></div>
+<div class="setting"><label for="newsSeconds">헤드라인 전환</label><select id="newsSeconds"><option value="5">5초</option><option value="8">8초</option><option value="12">12초</option><option value="20">20초</option></select></div>
+<div class="setting"><label for="weatherMinutes">날씨 업데이트</label><select id="weatherMinutes"><option value="10">10분</option><option value="15">15분</option><option value="30">30분</option><option value="60">60분</option></select></div>
+<div class="setting"><label for="airToggle">미세먼지 알림</label><input id="airToggle" type="checkbox"></div><div class="setting"><label for="umbrellaToggle">우산 알림</label><input id="umbrellaToggle" type="checkbox"></div><div class="setting"><label for="sleepToggle">자동 수면모드 (00:00–07:00)</label><input id="sleepToggle" type="checkbox"></div><div class="setting"><label for="effectsToggle">날씨 배경 효과</label><input id="effectsToggle" type="checkbox"></div><div class="actions"><button id="refresh">새로고침</button><button class="primary" id="save">저장</button></div><p class="muted">날씨·대기질: Open-Meteo (모델 예측) · 아이콘: Weathernews · 뉴스: Google News RSS / rss2json</p></div></section>
 <script>
-const $=id=>document.getElementById(id);
-
-let manualMode = null; // null=자동, "normal"=일반 강제, "sleep"=수면 강제
-
-function isSleepTime(d){
-  const h=d.getHours();
-  return h>=0 && h<7;
-}
-
-function setMode(mode){
-  const normal = mode === 'normal';
-  $('normal').style.display = normal ? 'grid' : 'none';
-  $('sleep').style.display = normal ? 'none' : 'flex';
-  $('sleepHoverZone').style.display = normal ? 'flex' : 'none';
-}
-
-function evaluateMode(){
-  if(manualMode === 'normal'){
-    setMode('normal');
-    return;
-  }
-  if(manualMode === 'sleep'){
-    setMode('sleep');
-    return;
-  }
-  setMode(isSleepTime(new Date()) ? 'sleep' : 'normal');
-}
-
-$('manualSleepBtn').onclick=()=>{
-  manualMode='sleep';
-  setMode('sleep');
-};
-
-$('returnNormalBtn').onclick=()=>{
-  manualMode='normal';
-  setMode('normal');
-};
-
-/* 날짜가 바뀌면 수동 강제 상태를 자동 해제해서 다음 밤에는 다시 자동 전환 */
-let lastDateKey = new Date().toDateString();
-
-function tick(){
-  const d=new Date();
-  const dateKey=d.toDateString();
-
-  if(dateKey !== lastDateKey){
-    manualMode=null;
-    lastDateKey=dateKey;
-  }
-
-  const h=d.getHours();
-  const t=d.toLocaleTimeString('ko-KR',{
-    hour:'2-digit',minute:'2-digit',hour12:false
-  });
-
-  $('hm').textContent=t;
-  $('sleepClock').textContent=t;
-  $('sec').textContent=String(d.getSeconds()).padStart(2,'0');
-
-  $('date').innerHTML=
-    d.toLocaleDateString('ko-KR',{
-      year:'numeric',month:'long',day:'numeric'
-    })+'<br>'+
-    d.toLocaleDateString('ko-KR',{weekday:'long'});
-
-  $('greet').textContent=
-    h<6?'늦은 밤이에요.':
-    h<12?'좋은 아침이에요.':
-    h<18?'좋은 오후예요.':
-    '좋은 저녁이에요.';
-
-  evaluateMode();
-}
-tick();
-setInterval(tick,1000);
-
-function wtext(c){
-  if(c===0)return'맑음';
-  if([1,2].includes(c))return'대체로 맑음';
-  if(c===3)return'흐림';
-  if([45,48].includes(c))return'안개';
-  if([51,53,55,56,57].includes(c))return'이슬비';
-  if([61,63,65,66,67,80,81,82].includes(c))return'비';
-  if([71,73,75,77,85,86].includes(c))return'눈';
-  if([95,96,99].includes(c))return'뇌우';
-  return'날씨 정보';
-}
-
-async function weather(lat,lon,name){
-  try{
-    const u=
-      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}`+
-      `&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,wind_speed_10m&timezone=auto`;
-
-    const j=await (await fetch(u,{cache:'no-store'})).json();
-    const c=j.current;
-    const ds=wtext(c.weather_code);
-    const tt=Math.round(c.temperature_2m);
-
-    $('temp').textContent=tt+'°';
-    $('desc').textContent=ds;
-    $('meta').textContent=
-      `${name} · 체감 ${Math.round(c.apparent_temperature)}° · 습도 ${c.relative_humidity_2m}% · 바람 ${Math.round(c.wind_speed_10m)}km/h`;
-
-    $('sleepWeather').textContent=`${tt}° · ${ds}`;
-  }catch(e){
-    $('desc').textContent='날씨 정보를 불러오지 못했어요';
-    $('sleepWeather').textContent='날씨 정보 없음';
-  }
-}
-
-function initWeather(){
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(
-      p=>weather(p.coords.latitude,p.coords.longitude,'현재 위치'),
-      ()=>weather(37.5665,126.9780,'서울'),
-      {timeout:7000,maximumAge:900000}
-    );
-  }else{
-    weather(37.5665,126.9780,'서울');
-  }
-}
-initWeather();
-setInterval(initWeather,900000);
-
-let news=[{title:'대시보드가 준비되었습니다.',source:'Home Dashboard'}],ni=0;
-
-let newsChanging=false;
-function showNews(){
-  if(newsChanging || !news.length) return;
-  newsChanging=true;
-
-  const headline=$('headline');
-  const source=$('source');
-
-  headline.classList.add('is-changing');
-  source.classList.add('is-changing');
-
-  setTimeout(()=>{
-    headline.textContent=news[ni].title;
-    source.textContent=news[ni].source||'News';
-
-    requestAnimationFrame(()=>{
-      headline.classList.remove('is-changing');
-      source.classList.remove('is-changing');
-      setTimeout(()=>{ newsChanging=false; },430);
-    });
-  },420);
-}
-
-async function loadNews(){
-  try{
-    const rss=encodeURIComponent(
-      'https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko'
-    );
-    const j=await (
-      await fetch('https://api.rss2json.com/v1/api.json?rss_url='+rss)
-    ).json();
-
-    if(j.items?.length){
-      news=j.items.slice(0,12).map(x=>{
-        let title=x.title||'';
-        let source='Google News';
-        const m=title.match(/\s-\s([^\-]+)$/);
-        if(m){
-          source=m[1].trim();
-          title=title.replace(/\s-\s([^\-]+)$/,'').trim();
-        }
-        return {title,source};
-      });
-      ni=0;
-      showNews();
-      $('status').textContent='날씨 · 뉴스 업데이트 완료';
-    }
-  }catch(e){
-    showNews();
-  }
-}
-
-loadNews();
-setInterval(loadNews,900000);
-setInterval(()=>{
-  ni=(ni+1)%news.length;
-  showNews();
-},7000);
-
-$('fs').onclick=()=>{
-  document.documentElement.requestFullscreen?.();
-};
-
-// 터치 스크롤을 방해하지 않도록 자동 전체화면 진입은 하지 않습니다.
-// 필요할 때 아래 '전체화면' 버튼으로 진입합니다.
-</script>
-</body>
-</html>
+'use strict';
+const $=id=>document.getElementById(id), ICONS={"100":{"label":"맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/100.png"},"101":{"label":"맑음 때때로 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/101.png"},"102":{"label":"맑음 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/102.png"},"103":{"label":"맑음 때때로 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/103.png"},"104":{"label":"맑음 한때 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/104.png"},"105":{"label":"맑음 때때로 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/105.png"},"106":{"label":"맑음 한때 비 또는 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/106.png"},"107":{"label":"맑음 때때로 비 또는 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/107.png"},"108":{"label":"맑음 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/108.png"},"110":{"label":"맑음 후 때때로 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/110.png"},"111":{"label":"맑음 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/111.png"},"112":{"label":"맑음 후 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/112.png"},"113":{"label":"맑음 후 때때로 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/113.png"},"114":{"label":"맑음 후 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/114.png"},"115":{"label":"맑음 후 한때 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/115.png"},"116":{"label":"맑음 후 때때로 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/116.png"},"117":{"label":"맑음 후 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/117.png"},"118":{"label":"맑음 후 비 또는 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/118.png"},"119":{"label":"맑음 후 비 또는 뇌우","url":"https://gvs.weathernews.jp/onebox/img/wxicon/119.png"},"120":{"label":"맑음 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/120.png"},"121":{"label":"맑음 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/121.png"},"122":{"label":"맑음저녁 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/122.png"},"123":{"label":"맑음산간 지역 뇌우","url":"https://gvs.weathernews.jp/onebox/img/wxicon/123.png"},"124":{"label":"맑음산간 지역 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/124.png"},"125":{"label":"맑음오후에 뇌우","url":"https://gvs.weathernews.jp/onebox/img/wxicon/125.png"},"126":{"label":"맑음정오 무렵부터 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/126.png"},"127":{"label":"맑음저녁부터 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/127.png"},"128":{"label":"맑음밤에 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/128.png"},"129":{"label":"맑음한밤중부터 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/129.png"},"130":{"label":"아침 동안 안개 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/130.png"},"131":{"label":"맑음아침 무렵 안개","url":"https://gvs.weathernews.jp/onebox/img/wxicon/131.png"},"132":{"label":"맑음 때때로 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/132.png"},"140":{"label":"맑음 때때로 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/140.png"},"160":{"label":"맑음 한때 눈 또는 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/160.png"},"170":{"label":"맑음 때때로 눈 또는 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/170.png"},"181":{"label":"맑음 후 눈 또는 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/181.png"},"200":{"label":"흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/200.png"},"201":{"label":"흐림 때때로 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/201.png"},"202":{"label":"흐림 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/202.png"},"203":{"label":"흐림 때때로 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/203.png"},"204":{"label":"흐림 한때 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/204.png"},"205":{"label":"흐림 때때로 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/205.png"},"206":{"label":"흐림 한때 비 또는 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/206.png"},"207":{"label":"흐림 때때로 비 또는 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/207.png"},"208":{"label":"흐림 한때 비 또는 뇌우","url":"https://gvs.weathernews.jp/onebox/img/wxicon/208.png"},"209":{"label":"안개","url":"https://gvs.weathernews.jp/onebox/img/wxicon/209.png"},"210":{"label":"흐림 후 때때로 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/210.png"},"211":{"label":"흐림 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/211.png"},"212":{"label":"흐림 후 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/212.png"},"213":{"label":"흐림 후 때때로 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/213.png"},"214":{"label":"흐림 후 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/214.png"},"215":{"label":"흐림 후 한때 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/215.png"},"216":{"label":"흐림 후 때때로 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/216.png"},"217":{"label":"흐림 후 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/217.png"},"218":{"label":"흐림 후 비 또는 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/218.png"},"219":{"label":"흐림 후 비 또는 뇌우","url":"https://gvs.weathernews.jp/onebox/img/wxicon/219.png"},"220":{"label":"흐림아침·저녁 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/220.png"},"221":{"label":"흐림아침 동안 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/221.png"},"222":{"label":"흐림저녁 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/222.png"},"223":{"label":"흐림낮 동안 때때로 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/223.png"},"224":{"label":"흐림정오 무렵부터 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/224.png"},"225":{"label":"흐림저녁부터 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/225.png"},"226":{"label":"흐림밤에 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/226.png"},"227":{"label":"흐림한밤중부터 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/227.png"},"228":{"label":"흐림정오 무렵부터 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/228.png"},"229":{"label":"흐림저녁부터 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/229.png"},"230":{"label":"흐림밤에 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/230.png"},"231":{"label":"흐림, 해상·해안 안개 또는 이슬비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/231.png"},"240":{"label":"흐림 때때로 비와 천둥","url":"https://gvs.weathernews.jp/onebox/img/wxicon/240.png"},"250":{"label":"흐림 때때로 눈과 천둥","url":"https://gvs.weathernews.jp/onebox/img/wxicon/250.png"},"260":{"label":"흐림 한때 눈 또는 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/260.png"},"270":{"label":"흐림 때때로 눈 또는 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/270.png"},"281":{"label":"흐림 후 눈 또는 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/281.png"},"300":{"label":"비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/300.png"},"301":{"label":"비 때때로 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/301.png"},"302":{"label":"비 때때로 그침","url":"https://gvs.weathernews.jp/onebox/img/wxicon/302.png"},"303":{"label":"비 때때로 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/303.png"},"304":{"label":"비 또는 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/304.png"},"306":{"label":"폭우","url":"https://gvs.weathernews.jp/onebox/img/wxicon/306.png"},"308":{"label":"비와 강풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/308.png"},"309":{"label":"비 한때 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/309.png"},"311":{"label":"비 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/311.png"},"313":{"label":"비 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/313.png"},"314":{"label":"비 후 때때로 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/314.png"},"315":{"label":"비 후 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/315.png"},"316":{"label":"비 또는 눈 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/316.png"},"317":{"label":"비 또는 눈 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/317.png"},"320":{"label":"아침 동안 비 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/320.png"},"321":{"label":"아침 동안 비 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/321.png"},"322":{"label":"비아침·밤 한때 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/322.png"},"323":{"label":"비정오 무렵부터 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/323.png"},"324":{"label":"비저녁부터 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/324.png"},"325":{"label":"비밤에 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/325.png"},"326":{"label":"비저녁부터 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/326.png"},"327":{"label":"비밤에 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/327.png"},"328":{"label":"비, 한때 강한 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/328.png"},"329":{"label":"비 한때 진눈깨비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/329.png"},"340":{"label":"눈 또는 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/340.png"},"350":{"label":"천둥","url":"https://gvs.weathernews.jp/onebox/img/wxicon/350.png"},"361":{"label":"눈 또는 비 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/361.png"},"371":{"label":"눈 또는 비 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/371.png"},"400":{"label":"눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/400.png"},"401":{"label":"눈 때때로 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/401.png"},"402":{"label":"눈 때때로 그침","url":"https://gvs.weathernews.jp/onebox/img/wxicon/402.png"},"403":{"label":"눈 때때로 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/403.png"},"405":{"label":"폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/405.png"},"406":{"label":"강한 눈바람","url":"https://gvs.weathernews.jp/onebox/img/wxicon/406.png"},"407":{"label":"눈보라","url":"https://gvs.weathernews.jp/onebox/img/wxicon/407.png"},"409":{"label":"눈 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/409.png"},"411":{"label":"눈 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/411.png"},"413":{"label":"눈 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/413.png"},"414":{"label":"눈 후 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/414.png"},"420":{"label":"아침 동안 눈 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/420.png"},"421":{"label":"아침 동안 눈 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/421.png"},"422":{"label":"눈정오 무렵부터 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/422.png"},"423":{"label":"눈저녁부터 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/423.png"},"424":{"label":"눈한밤중부터 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/424.png"},"425":{"label":"눈, 한때 강한 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/425.png"},"426":{"label":"눈 후 진눈깨비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/426.png"},"427":{"label":"눈 한때 진눈깨비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/427.png"},"430":{"label":"진눈깨비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/430.png"},"450":{"label":"눈과 천둥","url":"https://gvs.weathernews.jp/onebox/img/wxicon/450.png"},"500":{"label":"쾌청","url":"https://gvs.weathernews.jp/onebox/img/wxicon/500.png"},"550":{"label":"폭염","url":"https://gvs.weathernews.jp/onebox/img/wxicon/550.png"},"552":{"label":"폭염 때때로 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/552.png"},"553":{"label":"폭염 때때로 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/553.png"},"558":{"label":"폭염 때때로 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/558.png"},"562":{"label":"폭염 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/562.png"},"563":{"label":"폭염 후 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/563.png"},"568":{"label":"폭염 후 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/568.png"},"572":{"label":"흐림 때때로 폭염","url":"https://gvs.weathernews.jp/onebox/img/wxicon/572.png"},"573":{"label":"비 때때로 폭염","url":"https://gvs.weathernews.jp/onebox/img/wxicon/573.png"},"582":{"label":"흐림 후 폭염","url":"https://gvs.weathernews.jp/onebox/img/wxicon/582.png"},"583":{"label":"비 후 폭염","url":"https://gvs.weathernews.jp/onebox/img/wxicon/583.png"},"600":{"label":"옅은 구름","url":"https://gvs.weathernews.jp/onebox/img/wxicon/600.png"},"650":{"label":"약한 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/650.png"},"800":{"label":"천둥","url":"https://gvs.weathernews.jp/onebox/img/wxicon/800.png"},"850":{"label":"폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/850.png"},"851":{"label":"폭우·폭풍 때때로 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/851.png"},"852":{"label":"폭우·폭풍 때때로 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/852.png"},"853":{"label":"폭우·폭풍 때때로 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/853.png"},"854":{"label":"폭우·폭풍 때때로 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/854.png"},"855":{"label":"폭우·폭풍 때때로 폭염","url":"https://gvs.weathernews.jp/onebox/img/wxicon/855.png"},"859":{"label":"폭우·폭풍 한때 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/859.png"},"861":{"label":"폭우·폭풍 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/861.png"},"862":{"label":"폭우·폭풍 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/862.png"},"863":{"label":"폭우·폭풍 후 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/863.png"},"864":{"label":"폭우·폭풍 후 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/864.png"},"865":{"label":"폭우·폭풍 후 폭염","url":"https://gvs.weathernews.jp/onebox/img/wxicon/865.png"},"869":{"label":"폭우·폭풍 후 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/869.png"},"871":{"label":"맑음 때때로 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/871.png"},"872":{"label":"흐림 때때로 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/872.png"},"873":{"label":"비 때때로 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/873.png"},"874":{"label":"눈 때때로 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/874.png"},"881":{"label":"맑음 후 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/881.png"},"882":{"label":"흐림 후 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/882.png"},"883":{"label":"비 후 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/883.png"},"884":{"label":"눈 후 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/884.png"},"950":{"label":"폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/950.png"},"951":{"label":"폭설 때때로 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/951.png"},"952":{"label":"폭설 때때로 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/952.png"},"953":{"label":"폭설 한때 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/953.png"},"954":{"label":"폭설 때때로 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/954.png"},"958":{"label":"폭설 한때 폭우","url":"https://gvs.weathernews.jp/onebox/img/wxicon/958.png"},"961":{"label":"폭설 후 맑음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/961.png"},"962":{"label":"폭설 후 흐림","url":"https://gvs.weathernews.jp/onebox/img/wxicon/962.png"},"963":{"label":"폭설 후 비","url":"https://gvs.weathernews.jp/onebox/img/wxicon/963.png"},"964":{"label":"폭설 후 눈","url":"https://gvs.weathernews.jp/onebox/img/wxicon/964.png"},"968":{"label":"폭설 후 폭우·폭풍","url":"https://gvs.weathernews.jp/onebox/img/wxicon/968.png"},"971":{"label":"맑음 한때 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/971.png"},"972":{"label":"흐림 한때 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/972.png"},"973":{"label":"비 한때 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/973.png"},"974":{"label":"눈 한때 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/974.png"},"981":{"label":"맑음 후 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/981.png"},"982":{"label":"흐림 후 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/982.png"},"983":{"label":"비 후 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/983.png"},"984":{"label":"눈 후 폭설","url":"https://gvs.weathernews.jp/onebox/img/wxicon/984.png"},"999":{"label":"데이터 없음","url":"https://gvs.weathernews.jp/onebox/img/wxicon/999.png"}};
+const DEFAULT={name:'다산1동',lat:37.625,lon:127.151,newsMinutes:15,newsSeconds:8,weatherMinutes:15,airToggle:true,umbrellaToggle:true,sleepToggle:true,effectsToggle:true};
+let saved={};try{saved=JSON.parse(localStorage.getItem('jion-dashboard-v6')||'{}')}catch(e){}let cfg={...DEFAULT,...saved},draft={...cfg},weatherData=null,airData=null,modeOverride=null,scheduledPrev=null,sleeping=false,gearTimer=0,weatherTimer,newsTimer,rotateTimer,weatherSeq=0,newsSeq=0,news=[],ni=0,transitionTimer=0;
+const pad=n=>String(n).padStart(2,'0'), localTime=d=>pad(d.getHours())+':'+pad(d.getMinutes()), koreanTime=d=> (d.getHours()<12?'오전 ':'오후 ')+(d.getHours()%12||12)+':'+pad(d.getMinutes());
+function saveLocal(){try{localStorage.setItem('jion-dashboard-v6',JSON.stringify(cfg))}catch(e){}}
+function setMode(v){if(sleeping===v&&$('sleep').hidden===!v)return;sleeping=v;$('sleep').hidden=!v;$('normal').hidden=v;$('gear').classList.remove('visible');$('sky').hidden=v;$('particles').hidden=v;if(!v)updateSky();else clearParticles()}
+function tick(){const d=new Date(), h=d.getHours();$('date').textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일';$('ampm').textContent=h<12?'오전':'오후';$('hm').textContent=(h%12||12)+':'+pad(d.getMinutes());$('sec').textContent=pad(d.getSeconds());$('sleepClock').textContent=localTime(d);let scheduled=cfg.sleepToggle&&h<7;if(scheduledPrev!==null&&scheduledPrev!==scheduled)modeOverride=null;scheduledPrev=scheduled;setMode(modeOverride===null?scheduled:modeOverride);if(d.getSeconds()===0)updateSky()}
+$('manualSleep').onclick=()=>{modeOverride=true;setMode(true)};$('returnNormal').onclick=()=>{modeOverride=false;setMode(false)};
+let wakeLock=null;async function full(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();if(navigator.wakeLock)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
+$('full').onclick=full;document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(document.fullscreenElement&&navigator.wakeLock)navigator.wakeLock.request('screen').then(x=>wakeLock=x).catch(()=>{})}});
+function revealGear(){if(sleeping||!$('settings').hidden)return;$('gear').classList.add('visible');clearTimeout(gearTimer);gearTimer=setTimeout(()=>$('gear').classList.remove('visible'),4200)}
+document.addEventListener('pointerdown',revealGear,{passive:true});document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')revealGear()},{passive:true});$('gear').onclick=()=>{draft={...cfg};$('chosenPlace').textContent=draft.name;for(const k of ['newsMinutes','newsSeconds','weatherMinutes'])$(k).value=String(cfg[k]);for(const k of ['airToggle','umbrellaToggle','sleepToggle','effectsToggle'])$(k).checked=cfg[k];$('results').replaceChildren();$('locationStatus').textContent='위치 검색은 도시 단위일 수 있습니다.';$('settings').hidden=false};$('close').onclick=()=>{$('settings').hidden=true;revealGear()};
+function pickLoc(name,lat,lon){draft={...draft,name,lat,lon};$('chosenPlace').textContent=name;$('results').replaceChildren();$('locationStatus').textContent='저장을 누르면 적용됩니다.'}
+$('defaultLoc').onclick=()=>pickLoc(DEFAULT.name,DEFAULT.lat,DEFAULT.lon);$('gps').onclick=()=>{if(!navigator.geolocation){$('locationStatus').textContent='위치 기능 미지원';return}$('locationStatus').textContent='위치 확인 중…';navigator.geolocation.getCurrentPosition(p=>pickLoc('현재 위치',p.coords.latitude,p.coords.longitude),()=>{$('locationStatus').textContent='위치 권한을 확인하세요. HTTPS 또는 지역 검색을 이용하세요.'},{timeout:9000,maximumAge:300000})};
+async function fetchJSON(url){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(url,{signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(timer)}}
+$('search').onclick=async()=>{let q=$('location').value.trim();if(!q)return;let known={'다산1동':['다산1동',37.625,127.151],'남양주':['남양주',37.636,127.216],'구리':['구리',37.594,127.129],'서울':['서울',37.5665,126.978]};if(known[q]){pickLoc(...known[q]);return}try{$('locationStatus').textContent='검색 중…';let j=await fetchJSON('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=8&language=ko&format=json');$('results').replaceChildren();for(let x of j.results||[]){let b=document.createElement('button');b.textContent=[x.name,x.admin1,x.country].filter(Boolean).join(' · ');b.onclick=()=>pickLoc(x.name,x.latitude,x.longitude);$('results').append(b)}$('locationStatus').textContent=j.results?.length?'지역을 선택하세요.':'검색 결과 없음. 도시명을 입력하세요.'}catch(e){$('locationStatus').textContent='지역 검색 실패'}};
+$('location').addEventListener('keydown',e=>{if(e.key==='Enter')$('search').click()});
+$('save').onclick=()=>{for(const k of ['newsMinutes','newsSeconds','weatherMinutes'])draft[k]=Number($(k).value);for(const k of ['airToggle','umbrellaToggle','sleepToggle','effectsToggle'])draft[k]=$(k).checked;let changed=draft.lat!==cfg.lat||draft.lon!==cfg.lon;if(changed){weatherData=null;airData=null;$('temp').textContent='--°C';$('desc').textContent='조회 중';$('sleepWeather').textContent='--° · 날씨 불러오는 중';$('weatherIcon').src=ICONS[999]?.url||ICONS[100].url;for(const k of ['high','low','feels','humidity','pop'])$(k).textContent='--';}cfg={...draft};saveLocal();$('settings').hidden=true;modeOverride=null;tick();refreshAll();scheduleTimers();revealGear()};
+$('refresh').onclick=()=>refreshAll();
+const WMO={0:100,1:100,2:101,3:200,45:209,48:209,51:650,53:650,55:300,56:304,57:304,61:300,63:300,65:306,66:304,67:304,71:400,73:400,75:405,77:400,80:300,81:300,82:306,85:400,86:405,95:350,96:350,99:350};
+const wet=c=>[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(c), snow=c=>[71,73,75,77,85,86].includes(c);
+function iconCode(j){let c=j.current.weather_code, daily=j.daily.weather_code[0];if(c===0||c===1||c===2||c===3){if(snow(daily))return c===3?205:105;if(wet(daily))return c===3?203:103;}return WMO[c]||999}
+function updateWeatherUI(){ $('place').textContent=cfg.name;const j=weatherData;if(!j){$('umbrella').hidden=true;return}const c=j.current,d=j.daily,code=iconCode(j),icon=ICONS[code]||ICONS[999];$('weatherIcon').src=icon.url;$('weatherIcon').alt=icon.label;$('temp').textContent=Math.round(c.temperature_2m)+'°C';$('desc').textContent=icon.label;$('high').textContent='↑'+Math.round(d.temperature_2m_max[0])+'°';$('low').textContent='↓'+Math.round(d.temperature_2m_min[0])+'°';$('feels').textContent=Math.round(c.apparent_temperature)+'°';$('humidity').textContent=c.relative_humidity_2m+'%';$('pop').textContent=(d.precipitation_probability_max[0]??'--')+'%';$('sleepWeather').textContent=Math.round(c.temperature_2m)+'° · '+icon.label;let umbrella=wet(d.weather_code[0])||wet(c.weather_code)||(d.rain_sum[0]||0)>=1||(d.snowfall_sum[0]||0)>=2||[75,86].includes(c.weather_code);$('umbrella').hidden=!(umbrella&&cfg.umbrellaToggle);updateSky()}
+async function loadWeather(){let seq=++weatherSeq;let {lat,lon}=cfg;try{let j=await fetchJSON('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,rain_sum,snowfall_sum,sunrise,sunset&timezone=Asia%2FSeoul&forecast_days=1');if(seq!==weatherSeq)return;if(!j.current||!j.daily)throw Error('empty');weatherData=j;updateWeatherUI()}catch(e){if(seq!==weatherSeq)return;if(!weatherData){$('desc').textContent='날씨 연결 실패';$('sleepWeather').textContent='날씨 정보 없음';$('umbrella').hidden=true}updateSky()} }
+function grade(v,thresholds){return v<=thresholds[0]?0:v<=thresholds[1]?1:v<=thresholds[2]?2:3}
+let airOpen=false;function updateAir(){let b=$('airBadge');b.hidden=!cfg.airToggle;let a=airData;if(!cfg.airToggle||!a){b.dataset.grade='unknown';b.title='대기질 정보 없음';$('airInfo').hidden=true;return}let g=Math.max(grade(a.pm10,[30,80,150]),grade(a.pm2_5,[15,35,75]));let desc=['좋음','보통','나쁨','매우 나쁨'][g];b.dataset.grade=g;b.title='미세먼지 '+desc; b.setAttribute('aria-label','미세먼지 '+desc);$('airInfo').textContent='대기질 '+desc+' · PM10 '+Math.round(a.pm10)+' · PM2.5 '+Math.round(a.pm2_5)+' μg/m³ (모델 현재값 기준)';$('airInfo').hidden=!airOpen}
+$('airBadge').onclick=()=>{airOpen=!airOpen;updateAir()};async function loadAir(){if(!cfg.airToggle){updateAir();return}let seq=weatherSeq;try{let j=await fetchJSON('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+cfg.lat+'&longitude='+cfg.lon+'&current=pm10,pm2_5&timezone=Asia%2FSeoul');if(seq!==weatherSeq)return;if(Number.isFinite(j.current?.pm10)&&Number.isFinite(j.current?.pm2_5))airData=j.current;else throw Error('empty');}catch(e){if(seq!==weatherSeq)return;airData=null}updateAir()}
+function renderNews(){const x=news[ni];if(!x)return;$('headline').textContent=x.title;$('source').textContent=x.source;if(x.link){$('newsLink').href=x.link}else $('newsLink').removeAttribute('href')}
+function rotateNews(){if(news.length<2||sleeping||!$('settings').hidden)return;clearTimeout(transitionTimer);$('headline').className='headline out';transitionTimer=setTimeout(()=>{ni=(ni+1)%news.length;renderNews();$('headline').className='headline in';requestAnimationFrame(()=>requestAnimationFrame(()=>$('headline').className='headline'))},330)}
+async function loadNews(){let seq=++newsSeq;try{let rss=encodeURIComponent('https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko');let j=await fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+rss);if(seq!==newsSeq)return;if(!j.items?.length)throw Error('empty');clearTimeout(transitionTimer);news=j.items.slice(0,15).map(x=>{let title=String(x.title||''),i=title.lastIndexOf(' - '),link='';try{let u=new URL(x.link);if(['https:','http:'].includes(u.protocol))link=u.href}catch(e){}return{title:i>0?title.slice(0,i):title,source:i>0?title.slice(i+3):'Google News',link}});ni=0;$('headline').className='headline';renderNews();$('newsUpdated').textContent='마지막 업데이트 '+koreanTime(new Date())}catch(e){if(seq!==newsSeq)return;if(!news.length){$('headline').textContent='뉴스를 불러오지 못했습니다.';$('source').textContent='Google News'}$('newsUpdated').textContent='뉴스 연결 실패'}}
+function refreshAll(){updateWeatherUI();updateAir();loadWeather();loadAir();loadNews()}
+function scheduleTimers(){clearInterval(weatherTimer);clearInterval(newsTimer);clearInterval(rotateTimer);weatherTimer=setInterval(()=>{loadWeather();loadAir()},cfg.weatherMinutes*60000);newsTimer=setInterval(loadNews,cfg.newsMinutes*60000);rotateTimer=setInterval(rotateNews,cfg.newsSeconds*1000)}
+// Weather-aware ambient background: solar phase from sunrise/sunset, weather overlays from current WMO.
+const canvas=$('particles'),ctx=canvas.getContext('2d');let w=0,h=0,parts=[],effect='none',frame=0,last=0;
+function resize(){let dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.max(1,w*dpr);canvas.height=Math.max(1,h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);parts=[]}window.addEventListener('resize',resize);resize();
+function clearParticles(){cancelAnimationFrame(frame);frame=0;ctx.clearRect(0,0,w,h)}
+function updateSky(){if(sleeping)return;const d=new Date(),minutes=d.getHours()*60+d.getMinutes(),j=weatherData,c=j?.current?.weather_code??0;const tm=s=>{if(!s)return null;let a=s.split('T')[1]?.split(':');return a?Number(a[0])*60+Number(a[1]):null};let rise=tm(j?.daily?.sunrise?.[0])??420,set=tm(j?.daily?.sunset?.[0])??1080;let phase=minutes>=rise-45&&minutes<rise+60?'dawn':minutes>=set-65&&minutes<set+40?'dusk':minutes>=rise+60&&minutes<set-65?'day':'night';let gloomy=c>=3;let bg;
+if(phase==='night')bg=gloomy?'radial-gradient(ellipse at 70% 5%,#19212b 0%,#06090e 49%,#000 90%)':'radial-gradient(ellipse at 77% 8%,#202b44 0%,#070b15 48%,#000 90%)';
+else if(phase==='dawn'||phase==='dusk')bg=gloomy?'linear-gradient(155deg,#47505e,#504349 47%,#121820)':'radial-gradient(ellipse at 77% 17%,#f0aa6c 0%,#92757b 25%,#38445b 55%,#0d1420 100%)';
+else bg=gloomy?'linear-gradient(160deg,#697984,#434c55 50%,#1a2028)':'radial-gradient(ellipse at 80% 8%,#f9e7ae 0%,#95b8cf 16%,#416e9a 48%,#142c49 100%)';
+$('sky').style.background=bg;let next=!cfg.effectsToggle?'none':snow(c)?'snow':wet(c)?'rain':(c===3||c===45||c===48)?'cloud':phase==='night'?'stars':'none';if(next!==effect){effect=next;parts=[];clearParticles()}if(effect!=='none'&&!frame)frame=requestAnimationFrame(draw)}
+function draw(t){if(sleeping||effect==='none'){clearParticles();return}let dt=Math.min(35,t-last||16)/16;last=t;ctx.clearRect(0,0,w,h);let count=effect==='snow'?Math.min(270,Math.round(w*h/1100)):effect==='rain'?90:effect==='stars'?65:16;
+if(parts.length!==count)parts=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random(),v:Math.random(),a:Math.random()*6.28}));
+for(let p of parts){if(effect==='snow'){let r=.6+p.r*p.r*5.3;p.y+=(.6+p.v*2)*dt;p.x+=Math.sin(t*.0007+p.a)*(.3+p.r)*dt;ctx.beginPath();ctx.fillStyle='rgba(255,255,255,'+(.16+p.r*.7)+')';ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill()}else if(effect==='rain'){p.y+=(7+p.v*9)*dt;p.x-=2*dt;ctx.strokeStyle='rgba(210,230,248,'+(.10+p.r*.24)+')';ctx.lineWidth=.7+p.r;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-5,p.y+14+p.v*19);ctx.stroke()}else if(effect==='stars'){ctx.fillStyle='rgba(230,239,255,'+(.12+p.r*.28)+')';ctx.fillRect(p.x,p.y,.7+p.r,.7+p.r)}else{p.x+=(.15+p.v*.25)*dt;let radius=60+p.r*100;let g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,radius);g.addColorStop(0,'rgba(220,225,230,.07)');g.addColorStop(1,'rgba(220,225,230,0)');ctx.fillStyle=g;ctx.fillRect(p.x-radius,p.y-radius,radius*2,radius*2)}if(p.y>h+25)p.y=-25;if(p.x<-100)p.x=w+100;if(p.x>w+120)p.x=-100}
+frame=requestAnimationFrame(draw)}
+tick();setInterval(tick,1000);updateSky();refreshAll();scheduleTimers();
+</script><script>
+(() => {
+ const button = document.getElementById('installApp');
+ const standalone = () => ['standalone','fullscreen'].some(mode => matchMedia('(display-mode: '+mode+')').matches) || navigator.standalone === true;
+ let promptEvent = null;
+ let wake = null;
+ async function keepScreenOn() {
+   if (!standalone() || document.hidden || !navigator.wakeLock || (wake && !wake.released)) return;
+   try { wake = await navigator.wakeLock.request('screen'); } catch (_) {}
+ }
+ if ('serviceWorker' in navigator && window.isSecureContext) {
+   navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(e=>console.warn('PWA service worker:',e));
+ }
+ if (!standalone() && window.isSecureContext) button.hidden = false;
+ window.addEventListener('beforeinstallprompt', e => {
+   e.preventDefault(); promptEvent=e; button.hidden=false;
+ });
+ button.addEventListener('click', async () => {
+   if (standalone()) { button.hidden=true; return; }
+   if (promptEvent) {
+     const event=promptEvent; promptEvent=null;
+     try { await event.prompt(); const result=await event.userChoice; if(result.outcome==='accepted') button.hidden=true; } catch (_) {}
+   } else {
+     alert('Chrome 메뉴(⋮) → 홈 화면에 추가 또는 앱 설치를 선택하세요. 설치 메뉴가 없으면 HTTPS 주소로 접속하고 잠시 기다려 주세요.');
+   }
+ });
+ window.addEventListener('appinstalled',()=>{promptEvent=null;button.hidden=true;keepScreenOn()});
+ document.addEventListener('visibilitychange',keepScreenOn);
+ document.addEventListener('pointerdown',keepScreenOn,{passive:true});
+ keepScreenOn();
+})();
+</script></body></html>
