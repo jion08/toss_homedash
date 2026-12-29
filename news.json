@@ -1,258 +1,294 @@
 {
-  "scope": "current-affairs-v1",
-  "fetchedAt": "2026-12-29T15:50:41.866115+00:00",
+  "scope": "major-headlines-v2",
+  "fetchedAt": "2026-12-29T15:54:55.113562+00:00",
   "items": [
     {
-      "title": "정부, '휴머노이드 로봇 안전 가이드' 마련…국제표준보다 앞서 - 한국방송뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBXQ2hSN1d3QnkyVmZ4UlZlTXdZOXp5c3JrNklfdGVUcG5JLTdadmJjSzk0dGlhLTJnRU51MFRiRGxhSnlhUHhqSWhkMGtvYWQxUm02NnNJZnNVY3JSV01UMA?oc=5",
-      "source": "한국방송뉴스",
-      "publishedAt": "2026-12-29T15:47:31+00:00",
-      "category": "정치·국제"
+      "title": "탄핵심판 1회초 ‘소추권 남용’ vs ‘사법권 일탈’…‘대법관 격려금’ 공방에 고성 - 한겨레",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oVTZMclkwM0c3d1J5N0lLVzdESDZicGtfV3FFOEpaOGFiRlJGc1YtdTlIN2xldnRQTDVhZzBMcE5XUzVVZjhFNE5ET29jeFFBaExZYzhrRDN4UXJ5TmVpT0h1X0dxQU1CYTJnVlllYUxaZw?oc=5",
+      "source": "한겨레",
+      "publishedAt": "2026-12-29T14:14:00+00:00",
+      "category": "정치·국제",
+      "headline": true
     },
     {
-      "title": "aT, 2027 외식·농식품 산업의 승부수 ‘지역·품질·효율’ - 충청뉴스",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE11R0E3VHh6OHRPYjlFSGVpZ2NHZDN4d040cmhvNzhtd2xTYWk1a1BXRWRxeUNLUnV2TG1OWVdaT3ZFeEVqZE5vTVpVeEVqeUlUV0hMQkFKcEQ4Q0tjdG9oaVZ1bHVKeHJzLTVr?oc=5",
-      "source": "충청뉴스",
-      "publishedAt": "2026-12-29T15:44:28+00:00",
-      "category": "경제"
+      "title": "김민석 “조희대 탄핵 앞장 의원들 ‘공천 가점’ 생각도”…책임론 진화 나서 - 한겨레",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE92VWs5MnZnUmhQel9xbHRONU93QnlvZmhoZ2k2ajNXekRRLWpqZW1ENEdNd3VQY3dMYWloeWlzY29BZl9xNm01aXpKZ21IMDBDOUtESFBQQW1rUThZc1JKX1VHOElYaDh3WTNkN1duZllRbjNq?oc=5",
+      "source": "한겨레",
+      "publishedAt": "2026-12-29T14:12:00+00:00",
+      "category": "정치·국제",
+      "headline": true
     },
     {
-      "title": "나우로보틱스, AI 혁신기술 우수기업 선정… 인천광역시장 표창 수상 - 로봇신문",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4zTExucUtIN3BReHBnNld5anZreHp3QUxSbzdHUFV1NnhTQm1JZlR5NHBuczd6MkNPWVFBUEp3TUNYMzJQRnFlQk5GQlZaYmFxYzRfcU15UE5pbDFyOVBKTDRFVThHXzJmeUplUQ?oc=5",
-      "source": "로봇신문",
-      "publishedAt": "2026-12-29T15:40:21+00:00",
-      "category": "경제"
+      "title": "'대미 경계감 고조' 북한, '핵무력 추가 조치' 주목 - YTN",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JaXF6SWJwVm5PNFMxSWgxQUtmWnpFMHhtb19yYVE1Y0hUVjVRRW1FcVlsZ2F6ZEJqbTl3bWstMnBzSUpYck9CU0JvUDdBc2ZreTVwZ1RMSUNVSXJ0NEE?oc=5",
+      "source": "YTN",
+      "publishedAt": "2026-12-29T13:32:00+00:00",
+      "category": "정치·국제",
+      "headline": true
+    },
+    {
+      "title": "정부, 핵잠 연료봉 국내 제조 추진…“미국과 별도 협정 신속 협의” - 한겨레",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Sa0YwWVdGWFhEWGlfU0llQlhfN0lKdWdCLVFoZXhIQjVaZEZySV84eVZBVk9obGdIRUlCRWszdEd5X2M0eVloeS1FdjNvODRTQy1VQXZRMUVEVTJKbWppc3lkcm9rT1g4?oc=5",
+      "source": "한겨레",
+      "publishedAt": "2026-12-29T10:35:00+00:00",
+      "category": "정치·국제",
+      "headline": true
+    },
+    {
+      "title": "中관영매체 \"올해 대만독립 전방위 좌절\"…트럼프 발언 부각 - 연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1UOVZjTFJkN1ZZajhaQ2FTV3lSVnViTTZMTEpuT2g4X0ozZzBnLTA0TVE3MmN4WVczbWsyMjFOZ1piNGs5RjdtY1N5LS1EMVBTYVdpR2pRWlcxMHfSAWBBVV95cUxOV29EZ3pyQ1UzNjRySEZtN1l5R3lJNUdZRVYweXhiMTZjbG5RVjJPQ2VCOHlHOTdOcExIaW5ucWluWFNHSXNVNlNwdW1COXZJSV9qTkY5bGZZZDZzYzNvUjY?oc=5",
+      "source": "연합뉴스",
+      "publishedAt": "2026-12-29T09:46:19+00:00",
+      "category": "정치·국제",
+      "headline": true
+    },
+    {
+      "title": "반도체 호황에도 기업 체감경기 악화…2년 만에 최대폭 하락 - JTBC",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBYa1U1N2Z2ekhVT2pGdHF6eW0xSlA2NExRVEJvSEY4eENTczJscldLWXRTVEhXVGw1eDFfS2RsYS1LZE8tcFc1SFo4cUVhUzJobUtRaQ?oc=5",
+      "source": "JTBC",
+      "publishedAt": "2026-12-29T08:49:00+00:00",
+      "category": "경제",
+      "headline": true
+    },
+    {
+      "title": "‘홈플러스 사태’ 1년 8개월 수사 마무리... MBK 김병주 회장만 빼고 경영진 7명 기소 - 조선일보",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNY3lEZV9LbmQ5c01ESmRJVzQzSExjSXJnNy10WG9CT29aSk80bS1ab3A2T2kyVjRXTnFBdkN3NEtZT0xsYzZfSzJuMTY2NjNyanIwMUJqenNyNW5MOExpYVA1bEtxSEZNejhnOVU2NUxoem1tV0ZVUFQ4eTZ2dy1fWVBZUmJfekk?oc=5",
+      "source": "조선일보",
+      "publishedAt": "2026-12-29T07:19:00+00:00",
+      "category": "사회·사건",
+      "headline": true
+    },
+    {
+      "title": "‘공복혈당’ 정상이라고 안심할 수 없다…당화혈색소가 던지는 ‘2~3개월의 경고’ - 서울신문",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNVld5akVmYWdyYVpHZ0thUnQ2OFRKQS1iVFlhU3JwUlNNcHpONmR2a1lhSDJBOGNqYnRZQjFjWGVTNFJuTkRIWW1heURxOExSeWtqQWVCOV9GeTh1dVZQVHNBT003NjFrRktTWjJLcmw5YXZ6ajlIWHZkdm5yLUdXcmdvdw?oc=5",
+      "source": "서울신문",
+      "publishedAt": "2026-12-29T06:15:01+00:00",
+      "category": "정치·국제",
+      "headline": true
+    },
+    {
+      "title": "'유혈진압에 사형선고' 방글라 前총리 귀국시도 무산…\"또 오겠다\" - 뉴스1",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE01VTh0LUtKR2pvRnY5R3YwcmdoWUdGbjNuTDZSOUowZFltSGkyR3BDY1EyUnhZb2NPQkRycWU2N3Y5aEN5em1PaU9GTmpFUVV6eEJxeE9FTkJ3R3ZsNnc?oc=5",
+      "source": "뉴스1",
+      "publishedAt": "2026-12-29T02:42:34+00:00",
+      "category": "정치·국제",
+      "headline": true
+    },
+    {
+      "title": "경찰, '세무냥이' 여자친구 압수수색‥압수영장에 '공범' 적시 - MBC 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5YNmNmdmtGVEJIa055c210UDRMdUhnbXdEUWduNlZNQnltU2FUOFdaS1g1YkxaendEaTRHYXR0eDFpNTIxYkNiTUVGWVYyU1J0T2wxLUE4b1k1X29CenQwS0EzOWItM0JOVEtscmF1WUlyRDVGcGlrb9IBeEFVX3lxTE9qb3BOZk5jN3VpX0hlQ1h0OHY4OFB3R2ZSR2QzWDNETVg1SU5rNktadGE5SzRUWGhnSTFuR2N2dHM1bDdOWlcyZDVNZzBhbDc2eEpQc3oyYUNtQWZOQllDT0FRcklPWE5GSU5TRXdndlNRNi1nWlhHeg?oc=5",
+      "source": "MBC 뉴스",
+      "publishedAt": "2026-12-29T01:52:07+00:00",
+      "category": "사회·사건",
+      "headline": true
+    },
+    {
+      "title": "[속보]이 대통령 “조직 이기주의·상식 밖 억지 주장엔 흔들림 없어야”…공공기관 이전 의지 강조 - 경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBZQW5jbjQ1ZW9vSmNNV3pOR3YyNmtBWl81WW9KYnVqVXdWYVFFWUxrTkZpUXFrZGFOSVl0eEVRZzFLRjR1Nm1WaHpSaWNsZWZnNXhyS0JWMnlYQdIBX0FVX3lxTE9reXFWVUJ3ZEZNRnNuSlAyS1hEbUV3ZTNkT2NWRzdKRVN6TThIQ3ZKWlEyV1lvSkJBQ3NjakktRmVpb1hCeUxwQVd1dGt0S2NfMUl3WlRfX3BEVXV6SV9n?oc=5",
+      "source": "경향신문",
+      "publishedAt": "2026-12-29T01:21:00+00:00",
+      "category": "정치·국제",
+      "headline": true
+    },
+    {
+      "title": "지난해 사망 10명 중 8명 ‘만성질환’…건보 진료비 97조 원 - KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1XV2h0OEtaa0lwcXYxVFRRYUZhMjlaSkpxUHlkdkxVTjFkTFM0Z0NmeEJQRzZFVHhnaUMwMmNkZWF1MEhFeXpRdFNWcHQyZFpJVlYyQ3JvTUk1RmZ0b1JlVDdiZ3VtUQ?oc=5",
+      "source": "KBS 뉴스",
+      "publishedAt": "2026-12-28T21:01:00+00:00",
+      "category": "사회·사건",
+      "headline": true
+    },
+    {
+      "title": "무안공항 희생자 유가족들, 정부·제주항공 등에 750억원 손배소 - 조선일보",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdTk5THlqTmNxZjZiMU5xUWZRRlNqSmZxTzRDd1hPZ1VnTWp3blZ4b3kzbTNXSWJRVXVFOWdQeC1uRnljbk9vWEdmV2pqbm1VX2FMNDB5dkRSdTE4NEM1dkRELUJoSnR3ZFZETS1LdEhUdWswd01MWTFsYnZFUEtiNFlueXdDU0hndUZmN0tKUnhXVkF4eUdR?oc=5",
+      "source": "조선일보",
+      "publishedAt": "2026-12-28T15:46:00+00:00",
+      "category": "정치·국제",
+      "headline": true
+    },
+    {
+      "title": "경찰개혁 100일…\"수사인력 별도 승진체계 마련\" - 연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5Rdk9FcTRBWm9yWDVSN2ZvTjEyTEMxTkhzdWxuc1g2eHdySnBoWGUzRVpWYjNtWTA5cjFiMFFFN3dDY1BsVWlUbzZzTWJ6Z0ZIM3lyMHBlc1BIYXd0cmRCamVKUWhMaWM?oc=5",
+      "source": "연합뉴스TV",
+      "publishedAt": "2026-12-29T15:49:00+00:00",
+      "category": "사회·사건",
+      "headline": false
     },
     {
       "title": "[美 쿠바 공격] 푸틴, 쿠바 대통령과 통화…\"美 군사행동은 국제법 위반\" - 연합뉴스",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1zYUwzNTNuYW1MelRuLWNaQVdzRXN6bDh5ZkhxcUtXUkJ2OWZZLW0tcWZGRzlSOTJETWFFNWNmOUdfVXRwRk9INUthVm9aY0VBVDhabGhVV0w1UWPSAWBBVV95cUxNSG5Gd2ZoeEVzbkdNOGJvc2w3NlBKUVVLV2JDLVotUjNpM1c2QlNUeEs1NjRVSzBwQVlNd0ZvdlV4Ukh0UV9aY0lkVzM3dW5LbEtmR3J4TjY1d3h5M2plZnU?oc=5",
       "source": "연합뉴스",
       "publishedAt": "2026-12-29T15:39:50+00:00",
-      "category": "정치·국제"
-    },
-    {
-      "title": "중기부 ‘기업성장정책실’ 신설…신성장 기업 전담 조직 만든다 - 와우테일",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1hU1BCU2pZYmctZEFtUW9jVnotY2pRcERUSUZzUlJSOWoxc1pUZlBOa1JjRjhmd2ZkcEFDRzRUT2hvQ0dQVTRhUWlseTRuOGc?oc=5",
-      "source": "와우테일",
-      "publishedAt": "2026-12-29T15:34:55+00:00",
-      "category": "경제"
-    },
-    {
-      "title": "녹색산업·기후테크 250개사에 481억 원…미래환경기업 모집 - 와우테일",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE52Mmt3ZGtGczZTc3AzNzJGMUUxZFNMOEo1MHlwS2d3TThKVVZlazlrVjlfRzMxdGJnaHBEV2ROQzAzQVg0VHg3akhaa01CSWc?oc=5",
-      "source": "와우테일",
-      "publishedAt": "2026-12-29T15:34:26+00:00",
-      "category": "경제"
+      "category": "정치·국제",
+      "headline": false
     },
     {
       "title": "주한쿠바대사 \"국제사회, 美의 공격 규탄하길 기대\" - 연합뉴스TV",
       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBDNnhod0kxMmRpemFxd1BYakE0Wk9ERnJFV0F1dUhFS0FMR1pFTy1lMHgybmdiN2YwQk9UanpLWndkRmEwalhHS0x1V290SUgzTjh4TWZSM0dSNXIyU3ozTWs0Znk3cVU?oc=5",
       "source": "연합뉴스TV",
       "publishedAt": "2026-12-29T15:34:00+00:00",
-      "category": "정치·국제"
-    },
-    {
-      "title": "국민성장펀드 지원 대상에 우주항공·양자 추가…14개 산업으로 - 와우테일",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9OOEIyc05IbG8tS3huOGRRS0ZTdkswUTdUeWRPcUIzbk9UNmI3NDY3YlJBeG1YZXBWRTBXMkpZWnh1R3NRSzFBeDkwbGFxWDg?oc=5",
-      "source": "와우테일",
-      "publishedAt": "2026-12-29T15:33:33+00:00",
-      "category": "경제"
+      "category": "정치·국제",
+      "headline": false
     },
     {
       "title": "첫 알바의 설렘부터 노동의 가치까지… 청년의 새로운 출발을 응원하다 - 조선일보",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUkhLTGFrTl9lQVFkWTVud1R0ZnhZZTZYa1RydlJJaWpqTGNwUG1PQXZYdk9udThlV0ptbk1uQUVlTUo1REhlb0ZnYlZfclo1MmM2UmJaaDU0R09kYkV6ckJGVGRPLXA4T1NTLUd1aWRJWldPSDV3OWlVbC1GdzJySVE4M0phT0F5QjdXNnVn?oc=5",
       "source": "조선일보",
       "publishedAt": "2026-12-29T15:33:20+00:00",
-      "category": "사회·사건"
+      "category": "사회·사건",
+      "headline": false
     },
     {
       "title": "태국에 위성 수출… 해외 영토 넓히는 K우주기업 - 조선일보",
       "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQeXVWcmI1SFU0Sm5hZmRZWV9pVUJwcDRTOG1SRTdScUNsMHhONzFZSV8tUndwN1dPLXl6UVZaTjAtU2pHUlozeXFaeWlIV1pwTXB6aVh1anh0Ulg3M1dxWll3SXNjYjhJR0FSeE1CQjNSRFo0a25UTUw0LV9lakJfVHJIQQ?oc=5",
       "source": "조선일보",
       "publishedAt": "2026-12-29T15:33:00+00:00",
-      "category": "경제"
+      "category": "경제",
+      "headline": false
     },
     {
       "title": "AI 안심 기능에 맞춤형 교육까지… 아이의 첫 스마트폰 - 조선일보",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMW55QVBIU0pYSGFvVEVoZHpvUDloXy05ei1XSHdWMnk1QThCVG5OcUZCWlJndVdNQVBBcmt5VERkWTZfMDJjTWNhb2xRYnVkY0Nrd0wzaWljeFpOSFliSVVYbnBtT3dfbkpnV2c3XzB6YlNoS2p2LVYzU0M1OU9CVVY0VGo3MElPeE4ya3h3?oc=5",
       "source": "조선일보",
       "publishedAt": "2026-12-29T15:30:00+00:00",
-      "category": "사회·사건"
+      "category": "사회·사건",
+      "headline": false
     },
     {
       "title": "금융지주 내년 100원 벌면 60원 주주환원… 7년새 3배로 늘어 - 동아일보",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBBbjdxYjNyZ3VNYTlhYU9ubXViUE5WVVJ6cFMxWTFTR09wNnNYSllXS185WGdYY3pNOC0tWHg5bTFmV0VkTXBXQVpfVDJvTGdKbVBTTVR1WWxPTjlFY1F3Sl9qVXl1VVZNTGNEVVptdWZ4b01oUUHSAWZBVV95cUxPN0hSRVFIaFV2TXVmSFpjNDJKcDhlRWVob1RGZ2FiUml1dEZOajZSRFhFWUo2ZWloNUI0dllYU1ZqZUxkdmx5SWNoWlUtTG9LZW9uZHQtal9XUG0wMzB3d29mT2c3a0E?oc=5",
       "source": "동아일보",
       "publishedAt": "2026-12-29T15:30:00+00:00",
-      "category": "경제"
-    },
-    {
-      "title": "[2027 신년기획] 경제규모 韓 절반인데 시총은 1.2배 대만...AI로 벌고 배당으로 키웠다 - 매일경제 마켓",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5XVWZOR3dRbHRibmZYV0lpXzZjenZjNHhNdUJhNHo4Uk00RWxBalhRX1pGUDRzdTd0clBubXBIOVlVRF93UExBTkw5aFk2NDh2SUE?oc=5",
-      "source": "매일경제 마켓",
-      "publishedAt": "2026-12-29T15:24:27+00:00",
-      "category": "경제"
-    },
-    {
-      "title": "관세청, 올해 총 4,666억원 규모의 무역기반 재정·금융범죄(TBFC) 검거 - 경찰뉴스24",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1mV3FER210eUwycXR6aDRaQnVUaEFNTGU1MW1tU0U1cktIYmNNbnNuaWdTZFdRMjB3VG5fQTY3RXIzWWxVZ1VyRlB3aDFwUENwX2lWQ1hGdFV1NWVQZHk5U1lhSmxFS0Ywb0Z6c3RNeFA?oc=5",
-      "source": "경찰뉴스24",
-      "publishedAt": "2026-12-29T15:21:26+00:00",
-      "category": "경제"
+      "category": "경제",
+      "headline": false
     },
     {
       "title": "[고정애의 시시각각] 대통령 말대로 이기면 다 해도 되나 - 중앙일보",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4zZGhrLWFOYlgyM2U3STBWRjkzOTFKb0h0QWlJemlJZjdZNE1ZLU9qNTJMZ29xcnY1eXMyTU84UFFrOU5jVm1pUGhXMlozMmhvMG5NbWJn?oc=5",
       "source": "중앙일보",
       "publishedAt": "2026-12-29T15:18:00+00:00",
-      "category": "정치·국제"
+      "category": "정치·국제",
+      "headline": false
     },
     {
-      "title": "학교 살릴까, 합칠까…전남광주 작은학교 딜레마 - www.gjdream.com",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1pQ2N5b2xOVHpLbjAxeER4N0k3NmFxeHowT01Pd214d3Fta0xJMEthamVYRXJXYTJxalF4VmRQMG9JcWRTNGFDTUFTd1JIeUtkd2MydmJNNnRzbVNHbTFKR0FwZm53bjdVOFE?oc=5",
-      "source": "www.gjdream.com",
-      "publishedAt": "2026-12-29T15:15:00+00:00",
-      "category": "사회·사건"
-    },
-    {
-      "title": "[중국 특징주] 中 부동산 위기 '완커', 채무 연장 막히자 전면 구조조정 카드 - 뉴스핌",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBBeTBlM0t5b0dibGl1X2IwaXU3YnNVb2taZUxWTmNjTTdYenpXNlkxbTlockhVX1FVTE5tblZiOUd4ZjUxUkV5YnNvS3FTZ2NGQ3d3ay1YLUM3QUlt?oc=5",
-      "source": "뉴스핌",
-      "publishedAt": "2026-12-29T15:15:00+00:00",
-      "category": "경제"
-    },
-    {
-      "title": "수협, AI 기반 어선 사고 감지 시스템 특허 등록 - 코리아리포트",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0xQUxqWGtUZXRCQk12Qml2czlBMnZxVVd1WWJQNGxucEdWZlpXVWxoV0gzSDRfaWZLcm5jd003S0lpVmc2WWxhV2RaZVJPQlEwQjhlRkRqVHZfOEY3OGVIeGV2WXNSYkY2XzlpVFd0M24?oc=5",
-      "source": "코리아리포트",
-      "publishedAt": "2026-12-29T15:14:07+00:00",
-      "category": "사회·사건"
-    },
-    {
-      "title": "전남교육연수원, 코칭티처가 이끄는 미래교육 실천 확산 > 뉴스 - 더코리아",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBhaEwta3E4OFZ6WmF4SXBoOE1FMnJpQnhBNmE0ZHBTQVJMSzZxeHZJS2ZBOU0wcmN1cnNlY1R4cGg3ZHF4VnB3V0RwYw?oc=5",
-      "source": "더코리아",
-      "publishedAt": "2026-12-29T15:12:56+00:00",
-      "category": "사회·사건"
-    },
-    {
-      "title": "시민정보화교육, 내년부터 AI·디지털 교육 전환 - 제주매일",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE51MEltd2JEampBaUx3cVl1VHRNZklxc1JHV0haTC00Yndoa0ltOE93ekhvaWtIeTljc1VNVVUxMGFteUsxRlVvWmFXSGE3alRtWnZnZmRSbTFDSF9DUFRkNk5NMVhWYmplWkJHVQ?oc=5",
-      "source": "제주매일",
-      "publishedAt": "2026-12-29T15:11:54+00:00",
-      "category": "사회·사건"
-    },
-    {
-      "title": "“해양경찰의 꿈, 마침내 이루다”…성산고 권수연 학생, 해양경찰공무원 최종 합격 - 뉴스N제주",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1NZzRkdFhDc2hudkFjZDNlbmttaVJpU3pwTFFYR2dSUjNRX0sxdWlSUDJFNzhYYjJVTjY4UnluaVcxOEJPYmNnOWxlQnExZnJrdS00bU81bkJlc3VkYWZKUGt5QXYyX0ZXVHBZbQ?oc=5",
-      "source": "뉴스N제주",
-      "publishedAt": "2026-12-29T15:11:27+00:00",
-      "category": "사회·사건"
-    },
-    {
-      "title": "대통령만 군복 입고 결사 항전…막후 실세들은 몸 숨겼다 - 중앙일보",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE16Q1p6Mld1YzRFRW9WTW1kdDhMQTUyc3RlT0xsdHhkRllYR2NLZUdxSXFCTUhEbHB4NTdHQUlkRnBQN25lUVU3WHhUbmRzMXZCLVViM1h3?oc=5",
+      "title": "주가 하락 맞히고도 반토막…청개구리 울린 ‘음의 복리’ - 중앙일보",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE43YlB1YV8zcmtySXZadnB5N3otZ2tvZlZlanRPVzNpc1RzcWJKd05hTHlRLTBuajdCb0VjWS0zUjQ0MWw3T2xaVVBBNGo5cV9EZnl5S2dR?oc=5",
       "source": "중앙일보",
-      "publishedAt": "2026-12-29T15:10:31+00:00",
-      "category": "정치·국제"
-    },
-    {
-      "title": "[사설] 반대 여론과 싸워 달라며 지지층에 호소하는 대통령 - 한국일보",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZV0VVQlhJYkZPckpoLTFodW1ZY3N1MlV5bUFGMzRuMTZ1aGh4M2xEcFBmM09selBBalg4SUNHWmlkY25xTEJZWjdiYm1sMGdISjNORTRrSnAzVzRYNldPYkQ0LXdZME83Y016bGV30gFzQVVfeXFMUGttQTh5UHZPek4xQlNyVm83eDRoMUl1cFJPbEw4NlVqT2FITTB0cFptZGJTZ3FiQjBrTXlDaXJOc29MandVVzVNbUtaOWdZNjBzWXZaMzhPdWF1LThBUGxUMjlsYk5qby01NG5sWlp2VDhjOA?oc=5",
-      "source": "한국일보",
-      "publishedAt": "2026-12-29T15:10:00+00:00",
-      "category": "정치·국제"
-    },
-    {
-      "title": "볼링으로 하나 되는 장성교육가족, 소통과 화합의 장 > 뉴스 - 더코리아",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBOa2hDOU1lWkJMSUVuNmlIb2I3RVVEUmVqSXdZMGxQWUVxcjFKWkZmdWdJSWU0VlVrdW5CbTk0OXZ0LTgxa05wN2RVRQ?oc=5",
-      "source": "더코리아",
-      "publishedAt": "2026-12-29T15:09:39+00:00",
-      "category": "사회·사건"
-    },
-    {
-      "title": "익산시. 지역사회 발전·주민 화합·나눔과 봉사 등 - 경찰뉴스24",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5tbVZDbVJvZUVsWGhCMFBtZ1ZHelFUYUtmd1dOemhOSy0zOTZlNHJPSC1zZVJ2cXhjeVMwWFNCeURtWGw1c2pGQkVlbTBSeWNpRFB0Ty05VDFtRE5ZWnVuZTlGMkstOUx3WWR3ekstYXI?oc=5",
-      "source": "경찰뉴스24",
-      "publishedAt": "2026-12-29T15:08:21+00:00",
-      "category": "사회·사건"
-    },
-    {
-      "title": "김민석 “다른 길 없다“ 쐐기…당내는 ’책임정치’ 지적 - 연합뉴스TV",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1JQTQ5SWIzbjJybTI0UVBveW05a1FTQ1J0WldEOGd2SFVYVTRyd3o2OXJLV2dfNUZXVnNRMERDd3IwNDlna0xKd3c5dUVTRDF1NmY4Sk9xWEk3bnJqVDFJSFZvdEJiWlU?oc=5",
-      "source": "연합뉴스TV",
-      "publishedAt": "2026-12-29T15:06:00+00:00",
-      "category": "정치·국제"
-    },
-    {
-      "title": "수도권은 소집 대기, 강원도는 인력 부족⋯사회복무요원 감소에 복지시설 타격 우려 - 강원일보",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9lNHhMaG5mMGhxdnRYRWpJRHZhUVU0SzVXUnB4X3J6bGx3NGRNTUdkVVV2RFFVZHUzd0R5NGJsemdCcHBtejZFTE5wd0NKWmMzS1NTOWhLdXhtOUk?oc=5",
-      "source": "강원일보",
-      "publishedAt": "2026-12-29T15:05:00+00:00",
-      "category": "사회·사건"
-    },
-    {
-      "title": "태백시, RE100 산업단지로 에너지 자립 산업도시 도약 나선다 - 강원일보",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5oZ1Jsb2NLd1dEamFIa2xobXBBb3hlNG8zcnhubllyaVNGdHdUZk84cFVlblhYSU9JMUI1Q1pDbVM3NFdmdm5TNnI1LU1hZ3FVb2N4aGlDVFlRRzg?oc=5",
-      "source": "강원일보",
-      "publishedAt": "2026-12-29T15:05:00+00:00",
-      "category": "경제"
-    },
-    {
-      "title": "[태백시의회 제10대 특집]청년 일자리·지역경제 회생에 역량 집중…고재창 태백시의장, 의정 방향 제시 - 강원일보",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Jby1qVWlvNEswYlNnSzJEVnNTTGlLN3F0Z2VaZnpSYzN2NXlYN19WdGNzSjdEMVlZSzVjT0hvZ3o0cjc5WkdVRGtibzZSdnAtZkY3SUdKQVhvWGs?oc=5",
-      "source": "강원일보",
-      "publishedAt": "2026-12-29T15:05:00+00:00",
-      "category": "경제"
-    },
-    {
-      "title": "헌재, 국회 측에 “조희대 탄핵소추 6개 사유 보완하라” - 중앙일보",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5HNVhYYTZaN0lLMm9CZGp5bzJiUjlKeXI1RVh2ZWhCSWp2dEg5bldaR19VUVg1WFJENmxTRzhaMFN6SWlKLTFGM1RYMktZYndyVDN6eUp3?oc=5",
-      "source": "중앙일보",
-      "publishedAt": "2026-12-29T15:04:07+00:00",
-      "category": "정치·국제"
-    },
-    {
-      "title": "한동훈 “내가 계엄 동조? 계엄해제 앞장서···이 대통령 가짜뉴스 단속하라” - 주간경향",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1WVXJESmtnUldQOW9FRmxycDNvTkFRb0ZDWHkyd2hCbDhNeXloOVpiSG1GWlFpb3J4cnpJQzVPQ0JaM0ZXSWNvd3hPdm1DUjhHb2xnelAtUEhjQllROWc?oc=5",
-      "source": "주간경향",
-      "publishedAt": "2026-12-29T15:04:00+00:00",
-      "category": "정치·국제"
-    },
-    {
-      "title": "강원도민일보 선정 2026 '10대 뉴스' - 강원도민일보",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBLdVZxT0h3WkxvLTJyRTdfQmprMlBnSGhMLTA2d2x6TmVKZHFlT1J1LThEaUJiZ2tRcFF0Sm5SQUFJdXpwN0lwa0EtZzYxVC1SOFdLQ09qUUVXSVZPa0RSWXliWEc5MWFR?oc=5",
-      "source": "강원도민일보",
-      "publishedAt": "2026-12-29T15:02:02+00:00",
-      "category": "정치·국제"
-    },
-    {
-      "title": "동해시 사회복지대회 개최 - 강원도민일보",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1hTUhZakJaOHQ5YWVfR1VBUGxYd1hTQVQ2UF9SNmxWQzBteDNGck5mODgyQWprQnBPc3pTNUNZN3FOZGJTbldjS3JzeFp3U0NkTXhWdmd6cnJYNndNNjNrOTVaY2Z6LXc?oc=5",
-      "source": "강원도민일보",
-      "publishedAt": "2026-12-29T15:02:02+00:00",
-      "category": "사회·사건"
+      "publishedAt": "2026-12-29T15:03:00+00:00",
+      "category": "경제",
+      "headline": false
     },
     {
       "title": "검찰총장 대행 지시에도…MBK 김병주 결국 불기소 - 중앙일보",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1FMjJOazdHaHg2TU8yaWZxY3NkY2hvM01ibzlfcmVBaWhyU1JsV3BLNTg0REp4SWMtdXNLNXRHY2ctRFpKSUFfTzB0SDkzZGFjc2JUblB3?oc=5",
       "source": "중앙일보",
       "publishedAt": "2026-12-29T15:02:00+00:00",
-      "category": "사회·사건"
+      "category": "사회·사건",
+      "headline": false
     },
     {
-      "title": "외교부, '캄보디아 구금' 경주 공무원 신원보증...불구속 재판 요청 - SPN 서울평양뉴스",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oYlM3WjJUYWNmV0JRYjhJQVZDT3dwQWNEZUhzODRPZElZNTFhR0YtMlhoaXdtMnl5QnRMcGhxYnRmSWN0TWctZEFKUlQxUTl0NTRuUXdYRE1XRmhtYXJlNHVoTmI4RmQtczZV?oc=5",
-      "source": "SPN 서울평양뉴스",
-      "publishedAt": "2026-12-29T14:35:35+00:00",
-      "category": "정치·국제"
+      "title": "[朝鮮칼럼] 정치가 금융을 뒤흔든 한 해 - 조선일보",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQWhVVV9lR0hFZlN3Yjh0aFVyYzFmS2JKTGFCQ2hVVWZjaG5DSjZiQlRFOXQ5NFhyRGs3T25FVTMzT3hlTGxNMnVHd0VBNDFEcGI5TUJsTVBwVGp1ZVVYZzdRbWFzWEI2bnpUdGlDTDVqUGxXN3BJM0dXT19OMmtaUVI3b1NPTGp5Y19z?oc=5",
+      "source": "조선일보",
+      "publishedAt": "2026-12-29T14:55:00+00:00",
+      "category": "경제",
+      "headline": false
     },
     {
-      "title": "INSS 전략보고 '역사적 기억과 안보 딜레마의 국제정치: 지속 가능한 한일 협력을 위한 정책 과제' 김태주 - SPN 서울평양뉴스",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9rUjVIU0xlRmFNSjVFYTB3SDRZZFdnUFFCUGtURVJuTmVPd0Qtc1hlbUZDN25LeFF1d0pNc3VKQWFUR2owVUxvZXhFajNCU25zR1l2VzlsdGp2TTR6cWFVNV8zT09iYjJRNTU0?oc=5",
-      "source": "SPN 서울평양뉴스",
-      "publishedAt": "2026-12-29T14:33:22+00:00",
-      "category": "정치·국제"
+      "title": "주한쿠바대사 \"국제사회가 美 군사공격 규탄하길 기대\" - 연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE11WEVKNFZBSW5FaFl6eWdhSnYzdWxfSHBSdUQwZEVDNkV4WnZOTXljRUVEMDdxQnlldXVIbVZ4VHpqNjVzM1ZTRGdzc0NTbnJqNl9nZzJrcTB6UFFmN0QwTXgxbEk5ZGs?oc=5",
+      "source": "연합뉴스TV",
+      "publishedAt": "2026-12-29T14:09:00+00:00",
+      "category": "사회·사건",
+      "headline": false
+    },
+    {
+      "title": "李대통령 “부동산보다 기업 금융이 더 중요…조정해야” - 문화일보",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBWRy1MUUh3YklCem9BRHkwVjdFV2thWWFERjdYeEN3RnlUYlBDNGRFNmFSLUlsemF3X2lnZGd3YVIxVEV3bndHOFh3ejVKMWdG?oc=5",
+      "source": "문화일보",
+      "publishedAt": "2026-12-29T14:05:59+00:00",
+      "category": "경제",
+      "headline": false
+    },
+    {
+      "title": "베스트셀러까지 쓴 유명 주식강사, 주가조작으로 94억 챙겨 - 연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8xOTlESEozRHUzZjJYOE45SXFUTzJYdG1vSjdDdHB4QjdXRGpnVXI2SUZRUFFVQmVkQzRQcDFhSWp1NHRjZWczN1pXNDBORnM5SmZCdldYLW4tbjEzWER3WFZrRUFDVzg?oc=5",
+      "source": "연합뉴스TV",
+      "publishedAt": "2026-12-29T13:58:00+00:00",
+      "category": "경제",
+      "headline": false
+    },
+    {
+      "title": "최고성능 AI에 천문학적 투자했는데…기업들 '가성비AI' 찾는다 - 한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1kN21mZmROVTRneWsxbHJVOGtJcHZBTC1VN1JZVWttXzRDY2ZWM3VYaFVHMUUzRGVVOUk0LUowMnFWRjU1RHBULWdVYVdWMGZzcTJCTUJaUzF1dw?oc=5",
+      "source": "한국경제",
+      "publishedAt": "2026-12-29T13:56:48+00:00",
+      "category": "경제",
+      "headline": false
+    },
+    {
+      "title": "빙판길 사륜구동 차량 사고 최다...\"과신은 금물\" - YTN",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5qUEdfb3NvZWFKSlFFU0VuN05EcHRUVVMtdGNVUzJBeGZkZWR0MC1hMWRXNVY4RUNGRm1xbXh4STJEMEZsaWtYQl9uZGoxQ2hYdmpWaHZIdnNia3dJUk4tV2h2bHRXRHlLVXZZN01aVQ?oc=5",
+      "source": "YTN",
+      "publishedAt": "2026-12-29T13:43:00+00:00",
+      "category": "사회·사건",
+      "headline": false
+    },
+    {
+      "title": "“내년엔 AI로 돈 버는 기업 사라”…월가가 꼽은 유망주 10곳[월가 업&다운] - 한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00R0dXdmEyRW5pVk4wSlZNX2JZMWRwWEUyeGREQVJwZ0U3SU5aV0tndlB0dnRueWpUcXpsdjVhSTREVnJfSF9YSjhKRDUyOHBvY3BIVkU2U2FBZw?oc=5",
+      "source": "한국경제",
+      "publishedAt": "2026-12-29T13:29:58+00:00",
+      "category": "경제",
+      "headline": false
+    },
+    {
+      "title": "충북 제조업 기업심리지수 101.9…5.2p ↑ - KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5rVXVRZE5qeHZJOG1xNElRbEs2YzE5NkF3M2lwZmk0VmtMV3dMb243Q1ZxcnVCX09ESW8zMHRJTW9kOUNuT1ZrS1FSb202ZDF0WnNNV3hfbGppUWc?oc=5",
+      "source": "KBS 뉴스",
+      "publishedAt": "2026-12-29T13:18:00+00:00",
+      "category": "경제",
+      "headline": false
+    },
+    {
+      "title": "재난 시 고립 우려…백운 지하차도 개통 또 연기 - KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAxN2tTbUZNMGN5cmlIcEJ3T1ZBNEs1anAtUWFWb2NDVlVaWTFoX0dfNTBYR0RKNXN1a2pmWHNqRmFFZFBtSy1idDk2WU5WZlFNOEYxUktEcHdGM0E?oc=5",
+      "source": "KBS 뉴스",
+      "publishedAt": "2026-12-29T12:54:00+00:00",
+      "category": "사회·사건",
+      "headline": false
+    },
+    {
+      "title": "[사설]경주 공무원 캄보디아 구금 사태, 계절노동제 전면 개선 계기 삼아야 - 경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QTl9XRm1FS2dtd2xydG9INWNuRjVHZXRRYVNWSVhHV3Boblh3U1ZwbFVJMHNKMk9HTnpYZDZwXzhySTF3ZFJPMVJ4NnlJVzdVWG1IUFJEaTVHZ9IBX0FVX3lxTE1yOHppOGtWLTlKTXBkd0Q5Wmw5U1JkeUZVTmQ4dU5ob3YyZkp2OWQ3Y015QkZ5OWlaUWFmMFFQdU9YSVdqV0x3VWhQU1lHazZSQlJLdWhzQnRyZTljenVr?oc=5",
+      "source": "경향신문",
+      "publishedAt": "2026-12-29T12:17:00+00:00",
+      "category": "사회·사건",
+      "headline": false
+    },
+    {
+      "title": "수출·증시 영향은 제한적…영향 장기화는 ‘우려’ - KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE95cDNSRVdWWHh2OFF4UUxIWDhMTDkzRFZpdlVYY0VuOGNGMXdzSFhueXVVa3VDNHFXb3pNWERVU2hPdkY1WTBWTldmanFEVFA0NFREa0FlaUJ1ZGZNVkswMlFYMURMQQ?oc=5",
+      "source": "KBS 뉴스",
+      "publishedAt": "2026-12-29T12:17:00+00:00",
+      "category": "경제",
+      "headline": false
+    },
+    {
+      "title": "주가는 떨어졌지만 주주 몫은 커진다…SK스퀘어의 '반전 카드' [분석+] - 한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9IUFVXaVFiQVQzbTlyZllScVhfaHFpd2pkekVtWmdTQUJyM20zTXRYT2FuZkRhUWx0V0RhZTZOM0otYTNtaU11cnpXUWc5NXduQ1ZSWmUwM0w5Zw?oc=5",
+      "source": "한국경제",
+      "publishedAt": "2026-12-29T12:13:01+00:00",
+      "category": "경제",
+      "headline": false
+    },
+    {
+      "title": "국제사회 강력 규탄…유엔 안보리 긴급회의 ‘소집’ - KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBHVUsyYllDR292WkV1c19LcVZXdXdidVRtOWNxaVJOam5fdTBvVEladUQ5dGVfT3hlbE1SZ3YxcTRFWmt4dHBMYnJCQUVXS19vN3pRZ3VVaTdTRkk?oc=5",
+      "source": "KBS 뉴스",
+      "publishedAt": "2026-12-29T12:12:00+00:00",
+      "category": "사회·사건",
+      "headline": false
     }
   ]
 }
