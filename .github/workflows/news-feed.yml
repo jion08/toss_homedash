@@ -1,0 +1,68 @@
+name: Refresh news feed
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/news-feed.yml'
+permissions:
+  contents: write
+concurrency:
+  group: news-feed
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public news RSS
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, xml.etree.ElementTree as ET
+          from datetime import datetime, timezone, timedelta
+          from email.utils import parsedate_to_datetime
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          url='https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko'
+          req=urllib.request.Request(url,headers={'User-Agent':'JionDashboard/1.0','Accept':'application/rss+xml, application/xml'})
+          with urllib.request.urlopen(req,timeout=25) as r:
+              raw=r.read(2_000_000)
+          root=ET.fromstring(raw)
+          items=[]
+          for x in root.findall('./channel/item'):
+              title=(x.findtext('title') or '').strip()
+              link=(x.findtext('link') or '').strip()
+              source=(x.findtext('source') or 'Google News').strip()
+              try:
+                  published=parsedate_to_datetime(x.findtext('pubDate')).astimezone(timezone.utc).isoformat()
+              except (ValueError,TypeError,AttributeError):
+                  published=''
+              if title and urlsplit(link).scheme in ('http','https'):
+                  items.append(dict(title=title,link=link,source=source,publishedAt=published))
+          items.sort(key=lambda x:x['publishedAt'],reverse=True)
+          items=items[:25]
+          if not items:
+              raise RuntimeError('Empty RSS; keeping previous news.json')
+          path=Path('news.json')
+          now=datetime.now(timezone.utc)
+          if path.exists():
+              try:
+                  old=json.loads(path.read_text(encoding='utf-8'))
+                  if old.get('items')==items and now-datetime.fromisoformat(old['fetchedAt'])<timedelta(minutes=60):
+                      raise SystemExit(0)
+              except (ValueError,KeyError,TypeError):
+                  pass
+          path.write_text(json.dumps({'fetchedAt':now.isoformat(),'items':items},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          PY
+      - name: Save feed snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add news.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh news headlines'
+          git pull --rebase origin main
+          git push origin HEAD:main
