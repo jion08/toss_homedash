@@ -112,16 +112,18 @@ let newsBusy=false,newsLastAttempt=0,newsFeedState='',newsRetry=0;
 const feedUrl='https://raw.githubusercontent.com/jion08/toss_homedash/main/news.json';
 function pubMs(v){if(!v)return 0;let t=String(v);if(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(t))t=t.replace(' ','T')+'Z';return Date.parse(t)||0}
 function newsDate(v){return new Intl.DateTimeFormat('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(v))}
-function parseNews(items){let seen=new Set();return (items||[]).map(x=>{let title=String(x.title||'').trim(),i=title.lastIndexOf(' - '),link='';try{let u=new URL(x.link);if(['https:','http:'].includes(u.protocol))link=u.href}catch(e){}let source=String(x.source||'');if(i>0){source=source||title.slice(i+3);title=title.slice(0,i)}return{title,source:source||'Google News',link,published:pubMs(x.publishedAt||x.pubDate)}}).filter(x=>{if(!x.title||!x.link||seen.has(x.title))return false;seen.add(x.title);return true}).sort((a,b)=>b.published-a.published).slice(0,15)}
-function renderNews(){const x=news[ni];if(!x)return;$('headline').textContent=x.title;$('source').textContent=x.source+(x.published?' · '+newsDate(x.published):'');if(x.link){$('newsLink').href=x.link}else $('newsLink').removeAttribute('href')}
+const excludedNewsTitle=/축구|야구|농구|배구|골프|테니스|탁구|배드민턴|프로리그|월드컵|올림픽|KBO|K리그|MLB|NBA|EPL|챔피언스리그|스포츠|손흥민|이강인|김민재|류현진|프로야구|홈런|선발투수|득점왕|리그 우승|연예|아이돌|걸그룹|보이그룹|예능|컴백|열애설|시청률/i;
+const excludedNewsSource=/스포츠|엑스포츠|스포티비|스포탈|OSEN|스타뉴스|텐아시아|뉴스엔|마이데일리|일간스포츠|엠스플|연예|디스패치/i;
+function parseNews(items){let seen=new Set();return (items||[]).map(x=>{let title=String(x.title||'').trim(),i=title.lastIndexOf(' - '),link='';try{let u=new URL(x.link);if(['https:','http:'].includes(u.protocol))link=u.href}catch(e){}let source=String(x.source||'');if(i>0){source=source||title.slice(i+3);title=title.slice(0,i)}return{title,source:source||'Google News',link,category:x.category||'시사',published:pubMs(x.publishedAt||x.pubDate)}}).filter(x=>{if(!x.title||!x.link||excludedNewsTitle.test(x.title)||excludedNewsSource.test(x.source)||seen.has(x.title))return false;seen.add(x.title);return true}).sort((a,b)=>b.published-a.published).filter((x,k,all)=>all.slice(0,k).filter(y=>y.category===x.category).length<(x.category==='시사'?15:5)).slice(0,15)}
+function renderNews(){const x=news[ni];if(!x)return;$('headline').textContent=x.title;$('source').textContent=x.category+' · '+x.source+(x.published?' · '+newsDate(x.published):'');if(x.link){$('newsLink').href=x.link}else $('newsLink').removeAttribute('href')}
 function rotateNews(){if(news.length<2||sleeping||!$('settings').hidden)return;clearTimeout(transitionTimer);$('headline').className='headline out';transitionTimer=setTimeout(()=>{ni=(ni+1)%news.length;renderNews();$('headline').className='headline in';requestAnimationFrame(()=>requestAnimationFrame(()=>$('headline').className='headline'))},330)}
 async function loadNews(force=false){
  if(newsBusy)return;newsBusy=true;newsLastAttempt=Date.now();$('newsRefresh').disabled=true;
  const seq=++newsSeq;let list=[],via='',feedTime=0;
  try{
-  try{const j=await fetchJSON(feedUrl+'?v='+Math.floor(Date.now()/300000));const p=parseNews(j.items);const stamp=pubMs(j.fetchedAt);if(p.length&&stamp){list=p;feedTime=stamp;via='GitHub RSS'}}catch(e){}
+  try{const j=await fetchJSON(feedUrl+'?v='+Math.floor(Date.now()/300000));const p=j.scope==='current-affairs-v1'?parseNews(j.items):[];const stamp=pubMs(j.fetchedAt);if(p.length&&stamp){list=p;feedTime=stamp;via='GitHub RSS'}}catch(e){}
   if(!list.length||Date.now()-feedTime>90*60000){
-   try{const rss=encodeURIComponent('https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko');const j=await fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+rss);const p=parseNews(j.items);if(p.length&&(!list.length||p[0].published>list[0].published)){list=p;via='RSS2JSON';feedTime=0}}catch(e){}
+   try{const rss=encodeURIComponent('https://news.google.com/rss/search?hl=ko&gl=KR&ceid=KR:ko&q='+encodeURIComponent('(정치 OR 국회 OR 정부 OR 사회 OR 사건 OR 사고 OR 경제 OR 금융 OR 국제 OR 외교 OR 산업) when:2d'));const j=await fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+rss);const p=parseNews(j.items);if(p.length&&(!list.length||p[0].published>list[0].published)){list=p;via='RSS2JSON';feedTime=0}}catch(e){}
   }
   if(seq!==newsSeq)return;if(!list.length)throw Error('empty');
   const before=news.map(x=>x.title+'|'+x.link).join('\n'),after=list.map(x=>x.title+'|'+x.link).join('\n');const shown=news[ni]?.link;const same=before===after;
