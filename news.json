@@ -1,24 +1,15 @@
 {
   "scope": "ranked-top-v3",
-  "fetchedAt": "2026-12-30T17:38:10.880962+00:00",
+  "fetchedAt": "2026-12-30T23:00:14.779148+00:00",
   "items": [
     {
-      "title": "대법원장만 ‘계엄 위헌’ 공표 의무?…이 대통령 사건 같은 신속심리 전례 있나? - 한겨레",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE55QVp4MHBJTm1xNjRNMVowVF9nQ09KUGVjYm9CZDZWZEl2NmJEMjZodXpLdzlrNUhuUTJNWTh1Yzh1RkRHREl5ZHhKWldPbHVUcGxsa0JfVU12R29QLWxrUXBWbFFyRlQ2cV9HMm5lOEFEdw?oc=5",
+      "title": "[인터뷰] “쿠바인들, 내부 변화 절망에 ‘외부의 힘’ 기대…소총 든 경찰은 시민 위협” - 한겨레",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1OV0RaRG9ZUXBndFloU0toT0FNQi1HTlphaTZLUndKVlVVS2IxRE9PWTU0Rkl3eFg4OVNLYWxzTWl3djNpeERBY1NTYW94dGloNFVsVTRtUGhMZnc4MWFDc1NmTnZGbGdXUmNDT2JqYw?oc=5",
       "source": "한겨레",
-      "publishedAt": "2026-12-30T11:28:00+00:00",
+      "publishedAt": "2026-12-30T18:54:00+00:00",
       "category": "사회·사건",
       "headline": true,
       "rank": 1
-    },
-    {
-      "title": "쿠바 대통령 \"미 제국 앞에 무릎 꿇지 않겠다\" - 연합뉴스TV",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBzTVVpZmF0M0toaHN5SGxCZVVPMm9DLXdibVJsclJYLUJGMFpwRlhZeVpZZ1FnTUdvcHQ2aThhSjNreTdkdTVuOVpjbWctWWJMY0txOE9wTHRIM2EyUm1yX0d4VDBXbkk?oc=5",
-      "source": "연합뉴스TV",
-      "publishedAt": "2026-12-30T16:40:00+00:00",
-      "category": "정치·국제",
-      "headline": true,
-      "rank": 2
     },
     {
       "title": "방미통위, 윤석열 정부 YTN 민영화 의결 직권취소 - 조선일보",
@@ -27,88 +18,97 @@
       "publishedAt": "2026-12-30T12:19:00+00:00",
       "category": "정치·국제",
       "headline": true,
+      "rank": 2
+    },
+    {
+      "title": "첫 준비기일 마치자마자...'탄핵' 장외 공방 본격화 - YTN",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9lTUpwWWZ3T1RwTkk3MkpNTHh1SmFBMWh2N29ESlJ1dU01NlpFUEtLVG5vdWFuLVdYTUFLa1pnYTlLR0RVeHZGLVF0bzNfYlNMSlMySkFsem16R1B0WVE?oc=5",
+      "source": "YTN",
+      "publishedAt": "2026-12-30T19:06:00+00:00",
+      "category": "정치·국제",
+      "headline": true,
+      "rank": 3
+    },
+    {
+      "title": "김민석 “탄핵 당론 위배땐 적정 조치”… 본인 징계 기각 반발에도 대응 시사 - 동아일보",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9DaG1XUExRbUJKYTlKX2p3d2ZVOFlzaVg4c3YwMlhwUFZ3VVlJVXVvaFluUHEzRlJCbm5vdmc5dUZZYXhjU0xId3B1MkRjcm9YQUFRbWI2RU5hb2VOTTRxbXUwQ2xlVmZ1bE5zRy14elVkbFY4b2pv0gFmQVVfeXFMTWRtbW8wMklSMkYzRnp2alhMX01CVFpZVjh5amhrYnlySklxUXktcko3UUptc3VrbkJXSEJwLWtnMFl4a1RhWHlGV08zeW9aQ1FLdVNILU5MUjlmd2w3Wmg0Z21OXzlR?oc=5",
+      "source": "동아일보",
+      "publishedAt": "2026-12-30T19:30:00+00:00",
+      "category": "정치·국제",
+      "headline": true,
       "rank": 4
     },
     {
-      "title": "전·현직 교사들 “우리가 가르친 학생들 ‘탄핵 규탄’ 안타까워…극우의 교실 침투 경계” - 경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YODAyS0xSNVl4SHcxRDFQczVTaTZQZjc5LVFPSWpvMmotb2NnNVpxWnppdHphcHdVbS1uNkhfdi1rcE9JY2dhbTRRelQ3YmVCX3EwempYWGtzQdIBX0FVX3lxTFBBdW5QSDlGNTZubXF1UlFxcUN3ejlvVnRWSjFOOGJMdGZtSm4yOEIzV3BSdk9JdzFuMTZmSHRDcEdvQzhhNjd1UVprS0FoMzVMVDVvNHpMV3d4djNuMGhr?oc=5",
+      "title": "트럼프·푸틴 통화 “1월 아부다비서 우크라 평화협상 재개”···포로 교환도 합의 - 경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1Mb1FwQk9SclBXUExQaVUyNV9iNFo1Mk5qNmxtUXFFRFFFbkFQQkczMl9FSzRySmxMOXAyd3hhMGdvY2FWQjhGZ2VoNWlsNzVrTXN2eXUzd0lnZ9IBX0FVX3lxTE5wc2dKdmN6VWtIcU9VanJMZTMxWVRHejgwQkhaZ3JHOEZPYmNpWTVjYmhuLXFFbklIZzR1V0Q5QVYwa1JqMEQ3bDRQWDlmRnIyT2NFTFJNcVRyQVhrYlZr?oc=5",
       "source": "경향신문",
-      "publishedAt": "2026-12-30T07:50:00+00:00",
+      "publishedAt": "2026-12-30T22:06:00+00:00",
       "category": "정치·국제",
       "headline": true,
       "rank": 5
     },
     {
-      "title": "[3보] 李대통령, 검찰총장 후보에 이정현 지명…공석 1년반 만 - 연합뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA1d0ZBekpNY0xBVUJadEUzby05aUZkNXA5Qy1wRXhPRWh3NDF6SXA4anBHOXRybDE5RDlDUWxwd29kY0FqenR1WmlBYTVPUjUyWGFURGhlU0tDVEXSAWBBVV95cUxPNE9MWWlYa0FSc1NtSG5vc0RmenlSWE5IUUxURnV0RFhvZlhsMFRsSjU4d2JqZDNNUko0VDdibm8zb3FZdnRvSG5DdjllQmRMRlN0VkQ3MVB3MzRRRTU2LVI?oc=5",
-      "source": "연합뉴스",
-      "publishedAt": "2026-12-30T06:17:28+00:00",
+      "title": "\"김정은, 트럼프와 대화여지…쿠바 사태에 핵보유 의지↑\" - 연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE12dHZJeWkxN3RvYWlGY01SMm51YUFTZS1CNUJHV1M2MlpHU01NMUYxWkJQOTc5TWJqYVdzVEJFQ2taUTJsQ2d5UEotQVZMZy15OXUxdXFqX1k1cGZUTW1HOGJydVBmdGc?oc=5",
+      "source": "연합뉴스TV",
+      "publishedAt": "2026-12-30T22:41:00+00:00",
+      "category": "정치·국제",
+      "headline": true,
+      "rank": 6
+    },
+    {
+      "title": "국힘, 이정현 검찰총장 지명에 “’공소취소청장’이라 불러야“ - 연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9uR0hBX01YZ3JUU2RQYXp3Zl9CZWdmODN5YURUem5yaVgyWHJlam1pc0h0cVNYd3JwVFV2Y1RDaVpuRzV3d1VuRWdWZ2FnbE1OVzU1UTVOUjVvZDJseGlITzVtU2xfeGs?oc=5",
+      "source": "연합뉴스TV",
+      "publishedAt": "2026-12-30T09:44:00+00:00",
       "category": "사회·사건",
       "headline": true,
       "rank": 7
     },
     {
-      "title": "‘2차 공공기관 파장’ 여전…정치권 책임 공방도 - KBS 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0tT2JXMkZrTnZ4MjlkQ3luYzVRb3BXWDhtR2RlWS1mdFJqZEFPLURldHhtamFtcE43Wld5dTA4R043MFBqajVULXQ1TGg0d29uSXFPam94ZXphaUVPUV9hRU1wSWZnUQ?oc=5",
-      "source": "KBS 뉴스",
-      "publishedAt": "2026-12-30T10:36:00+00:00",
-      "category": "정치·국제",
+      "title": "충남대 95.4% 찬성으로 대법원장 탄핵 규탄… 충북대도 총회 소집 - 조선일보",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYnhaVDR6MWFHYmFfYVhQRzRTbWpiVjU0UW9PTlFheUxaUEQ0MTcxV1ZMb0lpUzcyQVBkUDdVWU1uZkNFdUowZzV4VWZvNXFtdE9fTmt1NmpyemVTYjFiLS1HZ3NFZDdsZTRSdUptSlpXTXpfME9uNEdzbi1qTDd5eUxlMXVyUQ?oc=5",
+      "source": "조선일보",
+      "publishedAt": "2026-12-29T14:43:00+00:00",
+      "category": "사회·사건",
       "headline": true,
-      "rank": 9
+      "rank": 8
     },
     {
-      "title": "청와대, 김정은 연설에 \"북미대화 위한 노력 계속할 것\" - MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5mX0VVbFVDOW9UVXBrOW9MVjZ6NlJTQnpHT2w3NEpXNkl6TU5vVGNrVGRXMXZvamlMa2RKTXhLclhlQ3R0akNrekhEZTI0UUd4a0pjY2xOS21nR1N1WTZYaTI4dktDTjdSeERjTXRzWlZuT3FNN3J5RnBB0gF6QVVfeXFMTWhCNTVzUkFBSjB2cHFGblZHNlp4TFJJaVV1Rm9vbjJPbnFjcVJNZnhaSkZzNnFvSVhfOUdqVlRCbk5ZUUdjV2NkN3I1UjcwNG1oNVZvSTNBRm15R1huSnpUY2xyUGtFUmE3WVktU0tsbkVaaXYxUU9fRmc?oc=5",
-      "source": "MBC 뉴스",
-      "publishedAt": "2026-12-30T03:14:51+00:00",
+      "title": "네타냐후, 또 관저서 버틴다…현직 이스라엘 총리는 호텔 신세 - 한겨레",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONE5mVGV1bzRhTFZmS2tnbVpORDZkMS1PSV9LMFIwaVFCOGN1SnZUVkhlN1lGeGcycmU0WEphV2RLVUpVc2xkR3JZemZJTGZHV29KYUNMQ0wzZmNpLU41Wi1rai1FanhDYVA0b09yVHhjYUtueFdiSnk5WnY4ZG9QZjRR?oc=5",
+      "source": "한겨레",
+      "publishedAt": "2026-12-30T11:20:00+00:00",
       "category": "정치·국제",
       "headline": true,
-      "rank": 10
+      "rank": 11
     },
     {
-      "title": "트럼프, 푸틴과 통화서 \"우크라 포로교환 논의…종전 원하는 느낌 받아\" - 한국일보",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44LXFpcEhuMVAxc2hNT2xneFdDM0oxcXdpT1ROREgtT2JOV25sUUdrUzhYbk9MZW1RU3o4M05fci1zdm1RdU00TE1HNUpFalpBQ2hzVmZ1cmRkYXZVVmx3SU8xSjd5djNrbllEQ25n0gFzQVVfeXFMT1o2TmxtSXVRYkw3S1hkdnF0azRxdTB0NV80MTJMX2xUNDBXZDlTZmlmMFo2OEk3N2JoMEt1RW15dWdpT2VfSE1nZ0hSaUJRT0N0SGwzVGEyZm5fbEpCQWF1djZQWTM5NjNVdXRhaHRuQl9CMA?oc=5",
-      "source": "한국일보",
-      "publishedAt": "2026-12-30T14:57:00+00:00",
+      "title": "트럼프, 이란 재공습 여부 저울질···국가안보팀과 회의 예정 - 경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1GTU9XbUdPNk9pSGt2d1c0Z3Rsa0ZfX1pnd0NYaDc1UURhQ0NBV2UzWEJRTTBxTy01ZDZkUEVpQi1JSFNZUXlNWGZWMDl3bVZUM3piZkxkMjJPQdIBX0FVX3lxTE9qbEpGZ1dHNEd4emJBWGlTZ1k2TUh2eHdsb2FkeHc1a1FIUzVLMmVrbXpFWkxkRDdnUnk0YXdmOVBZMzZTS3NMY1FVM3VMQWFZdjVGU2pWRi0tSXp1bVJR?oc=5",
+      "source": "경향신문",
+      "publishedAt": "2026-12-30T22:18:00+00:00",
       "category": "정치·국제",
       "headline": true,
       "rank": 12
     },
     {
-      "title": "’사형 선고’ 방글라 전 총리 지지파-반대파 충돌로 17명 사망 - 연합뉴스TV",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9GMmR4V0l2ZzBITFNiRFA5VVFhQjE0dmZic2JMRFVmMXB3YmZYYVNMZS1mM2FPb2lVeVlxVlRRTktsS1dtb0JmVy0wVlhNa1RnRDNKVVI5V0M0emptRVRyYnpnTUVvdFk?oc=5",
-      "source": "연합뉴스TV",
-      "publishedAt": "2026-12-30T09:40:00+00:00",
-      "category": "사회·사건",
-      "headline": true,
-      "rank": 13
-    },
-    {
-      "title": "프랑스 하원·총선 정보 사이트도 해킹 피해 - 연합뉴스TV",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5COUpvMUhLUkFqOG9xWkpYQVgtVUZNUkV1N1NibjhLYlJXN0F4NlN4Uk9DeDVIX2VBS2NOb0VZUUNUcEZGVUFiUnVlZmIyVGdOeEMxQlZnQnlNS1hNTmozNUxkZV9ILWs?oc=5",
-      "source": "연합뉴스TV",
-      "publishedAt": "2026-12-30T09:33:00+00:00",
-      "category": "사회·사건",
+      "title": "김정은, 푸틴에 새해 축전…“모든 지원 제공 결심 확고부동” - 동아일보",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1CWGZjVnpZQVRsSHpTQld3WlZWYkVHcUE3U0JqSy1NeWd5VzVkaThMM0dqbE9nR1lpcEtpSG1BdmF3MDFSNTQ2QkVaTHp4YkRIUk5QcWl3OFNSUXZSTjFiWUVnMGRlT3p5T0Q2SXR0NV9iOE4wZ2VJ0gFmQVVfeXFMUHJheEFCMmxsNUFCRVd3czZsOUVKUHhpYUk3LWhwUEM5VEE1MkJyY25yTld3LVlfNWM0U1hjWFE3MUNmbTNDMGRUMU5OQnFtTXlGSGNzV2NxN3RMeGZFd2VxVjRlX0Zn?oc=5",
+      "source": "동아일보",
+      "publishedAt": "2026-12-30T22:14:44+00:00",
+      "category": "정치·국제",
       "headline": true,
       "rank": 14
     },
     {
-      "title": "공정위, 네이버·두나무 기업결합 불허…“경쟁 제한 우려 중대” - 한겨레",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9HeUhzTXNFU2ZZclRDYmtlNDZGT2JnVGx3WENiMEZoakhfNjl0UlJmcGNZb0xndGFYTTlqTkkyYnFIaV9Ka0g4ZGdERHZLYkEtWFJXVzhZa0Z6ZTdkUDJESHI1M1RBbXIyb0ViLUMzNzFuUQ?oc=5",
-      "source": "한겨레",
-      "publishedAt": "2026-12-30T08:25:00+00:00",
+      "title": "소매판매 두 달째 감소...\"고물가·고금리, 소비심리 위축\" - YTN",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5yVEYxRjlnUHNZVndGcFcxVzBrdmdDdkZjM1kzTkIxbWRfOVdheFVGdlNfdmlDSGNlUDhNNDh5SzYtRzFjMlFTMW5xMUU4SDlOXzRieXVTNWZva09QSWc?oc=5",
+      "source": "YTN",
+      "publishedAt": "2026-12-30T18:34:00+00:00",
       "category": "경제",
       "headline": true,
-      "rank": 15
-    },
-    {
-      "title": "구단 해체 논란에 뒤숭숭한 OK저축은행, 선두 한국전력에 셧아웃 패배…3연패 수렁 - 머니투데이",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vVmx6Zkx2Z1kya3NPcnFYMDl1eTlHSEM2WlFqU3Q0SDNwTVpEbERnVUgxRW5pYUNoWlNIUWxPN3Y0aC00RWlIMW9fNlo5N0dOZEhZOGNmSk5RNEhUdjh2RzVKTXg3T25ZVVHSAW9BVV95cUxPOVRRM09hZ2E0S2lvQlNvOEFELWc4eGo2WTRlcExVNEltQ00zRUNpcURNMnVEYlpGRnNaZldQUjh3RDA5VUJac3FpcndURDZGNXRyMDZxV1ExV0ptbHdrOHF6T2lYUHJBM0YxeERnUlU?oc=5",
-      "source": "머니투데이",
-      "publishedAt": "2026-12-30T15:02:00+00:00",
-      "category": "경제",
-      "headline": true,
-      "rank": 29
+      "rank": 16
     }
   ]
 }
