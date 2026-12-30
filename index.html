@@ -106,8 +106,41 @@ function iconCode(j){let c=j.current.weather_code, daily=j.daily.weather_code[0]
 function updateWeatherUI(){ $('place').textContent=cfg.name;const j=weatherData;if(!j){$('umbrella').hidden=true;return}const c=j.current,d=j.daily,code=iconCode(j),icon=ICONS[code]||ICONS[999];$('weatherIcon').src=icon.url;$('weatherIcon').alt=icon.label;$('temp').textContent=Math.round(c.temperature_2m)+'°C';$('desc').textContent=icon.label;$('high').textContent='↑'+Math.round(d.temperature_2m_max[0])+'°';$('low').textContent='↓'+Math.round(d.temperature_2m_min[0])+'°';$('feels').textContent=Math.round(c.apparent_temperature)+'°';$('humidity').textContent=c.relative_humidity_2m+'%';$('pop').textContent=(d.precipitation_probability_max[0]??'--')+'%';$('sleepWeather').textContent=Math.round(c.temperature_2m)+'° · '+icon.label;let umbrella=wet(d.weather_code[0])||wet(c.weather_code)||(d.rain_sum[0]||0)>=1||(d.snowfall_sum[0]||0)>=2||[75,86].includes(c.weather_code);$('umbrella').hidden=!(umbrella&&cfg.umbrellaToggle);updateSky()}
 async function loadWeather(){let seq=++weatherSeq;let {lat,lon}=cfg;try{let j=await fetchJSON('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,rain_sum,snowfall_sum,sunrise,sunset&timezone=Asia%2FSeoul&forecast_days=1');if(seq!==weatherSeq)return;if(!j.current||!j.daily)throw Error('empty');weatherData=j;updateWeatherUI()}catch(e){if(seq!==weatherSeq)return;if(!weatherData){$('desc').textContent='날씨 연결 실패';$('sleepWeather').textContent='날씨 정보 없음';$('umbrella').hidden=true}updateSky()} }
 function grade(v,thresholds){return v<=thresholds[0]?0:v<=thresholds[1]?1:v<=thresholds[2]?2:3}
-let airOpen=false;function updateAir(){let b=$('airBadge');b.hidden=!cfg.airToggle;let a=airData;if(!cfg.airToggle||!a){b.dataset.grade='unknown';b.title='대기질 정보 없음';$('airInfo').hidden=true;return}let g=Math.max(grade(a.pm10,[30,80,150]),grade(a.pm2_5,[15,35,75]));let desc=['좋음','보통','나쁨','매우 나쁨'][g];b.dataset.grade=g;b.title='미세먼지 '+desc; b.setAttribute('aria-label','미세먼지 '+desc);$('airInfo').textContent='대기질 '+desc+' · PM10 '+Math.round(a.pm10)+' · PM2.5 '+Math.round(a.pm2_5)+' μg/m³ (모델 현재값 기준)';$('airInfo').hidden=!airOpen}
-$('airBadge').onclick=()=>{airOpen=!airOpen;updateAir()};async function loadAir(){if(!cfg.airToggle){updateAir();return}let seq=weatherSeq;try{let j=await fetchJSON('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+cfg.lat+'&longitude='+cfg.lon+'&current=pm10,pm2_5&timezone=Asia%2FSeoul');if(seq!==weatherSeq)return;if(Number.isFinite(j.current?.pm10)&&Number.isFinite(j.current?.pm2_5))airData=j.current;else throw Error('empty');}catch(e){if(seq!==weatherSeq)return;airData=null}updateAir()}
+let airOpen=false,airStatus='에어코리아 연결 대기 중';
+function airDistance(lat,lon,s){const rad=Math.PI/180,dLat=(s.lat-lat)*rad,dLon=(s.lon-lon)*rad;const a=Math.sin(dLat/2)**2+Math.cos(lat*rad)*Math.cos(s.lat*rad)*Math.sin(dLon/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,a)))}
+function nearestAir(j,lat,lon,now=Date.now()){
+  if(j.source!=='한국환경공단 에어코리아'||!Array.isArray(j.stations))return null;
+  let nearest=null;
+  for(const s of j.stations){
+    if(![s.lat,s.lon,s.pm10,s.pm2_5].every(Number.isFinite)||s.pm10<0||s.pm2_5<0)continue;
+    const age=now-Date.parse(s.measuredAt);if(!Number.isFinite(age)||age < -600000||age>10800000)continue;
+    const distance=airDistance(lat,lon,s);if(!Number.isFinite(distance)||distance>50)continue;
+    if(!nearest||distance<nearest.distance)nearest={...s,distance};
+  }
+  return nearest;
+}
+function updateAir(){
+  const b=$('airBadge'),info=$('airInfo'),a=airData;
+  b.hidden=!cfg.airToggle;
+  if(!cfg.airToggle){info.hidden=true;return}
+  if(!a){b.dataset.grade='unknown';b.title=airStatus;b.setAttribute('aria-label',airStatus);info.textContent=airStatus;info.hidden=!airOpen;return}
+  const g=Math.max(grade(a.pm10,[30,80,150]),grade(a.pm2_5,[15,35,75])),desc=['좋음','보통','나쁨','매우 나쁨'][g];
+  b.dataset.grade=g;b.title='미세먼지 '+desc;b.setAttribute('aria-label','미세먼지 '+desc);
+  const time=new Date(a.measuredAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  info.textContent='에어코리아 · '+a.station+' 측정소 ('+a.distance.toFixed(1)+'km) · '+time+' · '+desc+' · PM10 '+a.pm10+' / PM2.5 '+a.pm2_5+' μg/m³';info.hidden=!airOpen;
+}
+$('airBadge').onclick=()=>{airOpen=!airOpen;updateAir()};
+async function loadAir(){
+  if(!cfg.airToggle){updateAir();return}
+  const seq=weatherSeq,{lat,lon}=cfg;
+  try{
+    const j=await fetchJSON('https://raw.githubusercontent.com/jion08/toss_homedash/main/airkorea.json?v='+Math.floor(Date.now()/300000));
+    if(seq!==weatherSeq)return;
+    airData=nearestAir(j,Number(lat),Number(lon));
+    airStatus='에어코리아: 가까운 측정소의 최신 정보 없음';
+  }catch(e){if(seq!==weatherSeq)return;airData=null;airStatus='에어코리아 데이터 연결 대기 중'}
+  updateAir();
+}
 let newsBusy=false,newsLastAttempt=0,newsFeedState='',newsRetry=0;
 const feedUrl='https://raw.githubusercontent.com/jion08/toss_homedash/main/news.json';
 function pubMs(v){if(!v)return 0;let t=String(v);if(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(t))t=t.replace(' ','T')+'Z';return Date.parse(t)||0}
