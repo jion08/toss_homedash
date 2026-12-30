@@ -1,60 +1,87 @@
 {
   "scope": "ranked-top-v3",
-  "fetchedAt": "2026-12-30T05:43:24.356124+00:00",
+  "fetchedAt": "2026-12-30T09:58:53.017307+00:00",
   "items": [
     {
-      "title": "박지원 “헌재, ‘조희대 법꾸라지 군단’ 법 기술에 제동” - 한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1wMVJERk5nMU1RcFg1c2pNX2ZHZDI2OHNGaUhfSnA0RENFSjZmZmpjb2lFYXdxNnF6OEdIVGUxWVVZRVNydHZsMkNYX1o3LUJEUFY5RkgxZ1JFcDJxdzZJQ0dkYmx4eWViazdHLUZjaUJGNkxJ?oc=5",
-      "source": "한겨레",
-      "publishedAt": "2026-12-30T02:17:00+00:00",
-      "category": "정치·국제",
+      "title": "[속보] 이 대통령, 첫 검찰총장 후보로 이정현 현 직무대행 지명 - 경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAtVXp1US13OUhZbTNhRlVkUWRPYVV5emtFMmZycm5WbU9zQkVKQmE1OWlhVW1ZczNieTdNdjFWSE80Y1RGY1lic3psZ2VjZ2pFNkNpWDVNSENKd9IBX0FVX3lxTE5XNF93cW1LSjZvbjFLbWNvUmJ4UG1rRmg0VE1GekxmdHIwY0NCLWtwaVExYkQ1a1diUlB6VjVWQzZKWmdON2tSdEF3TElmLU5XN2ZUTkMzVlFOTWlnY2I0?oc=5",
+      "source": "경향신문",
+      "publishedAt": "2026-12-30T06:01:00+00:00",
+      "category": "사회·사건",
+      "headline": true,
+      "rank": 1
+    },
+    {
+      "title": "국회 소추단 \"감사원 문건에 대법원장 나와\"‥문건 공개도 예고 - MBC 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9LVlRkb0xHQVFWMzhMdm9vYzRDdE9mLW5WdlpVc185QmdIbmlDX0NTaG1BQ2lQNjVRYzJfRmVRcTJaX29LT01vdFNEN1NJeWJqQU4wQXgzTWZYWThld2RxTnlmOUFjTnlGVnBuVnNJT1BocTVPY3ZEVWNR0gF6QVVfeXFMTl94My1DbWppU3RaMjU5Z0hOUWJBajdmS2stU0xSazJiUHVsaTJPWDhNZFpLN0JpbEtJanNUWXRXY2gwelhBSzNMQVV1M3htT01QUWFCTVFZanFudVg4LXZZZkdKeTBCVlZuSGpOVUN5dWpudXBkNUowZlE?oc=5",
+      "source": "MBC 뉴스",
+      "publishedAt": "2026-12-30T04:47:22+00:00",
+      "category": "사회·사건",
       "headline": true,
       "rank": 2
     },
     {
-      "title": "이 대통령, 소득세 조정 '찔끔' 지적에 \"찔끔이라고요?\" 반박 - MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1fZTVIUFpsSUxSemFmb0V4M2h4RkFTTWpjb2tLbFlvS1Bxd0FsQXF2OTlfSHdmSGtJZjlYc241YkNMTFRoXy1GSU52TmhHbEFqcnp2NGFIaTRjVVdDX0FDNWlzQXJ5N196eDBCcmJHelZsa0kxUE5XWnBn0gF6QVVfeXFMUDBqRG9TNE55TmZ6b2dVaUIxNG1ZWnVqVGo5dWJHUXEyNHhEZWVmWkNBVHJMSWZMVzNUVnVGRGJnYU5sSTY5cGc1bEVTY1dhVUFNRDRYNlVjWEZKOEgzaktaQndqR3ZQZjZuTl9TRTMwZDZlMEw2Ml9XNmc?oc=5",
-      "source": "MBC 뉴스",
-      "publishedAt": "2026-12-30T04:44:47+00:00",
+      "title": "[단독 인터뷰] 주한 쿠바대사 “쿠바에 군사기지 둔 건 미국…외교적 해법 외면하는 이유, 미국에 물어야” - 경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBVZklSUFhMZFItREprWGtpMWlLY2NoOWM0al84bzFRNk45UWFpYlNxUVFkbl9CTTQ4dm9Ta29ZNUVUUmRYOWJGel9xMC1HX2RNNWM2ejF6bF9BUdIBX0FVX3lxTE5GcHc5RmNic05GZHhTX3UwQkJxQ3dlVk5uUmhWLVA5TWh0VGhjUFpodE4yVGcwaTNibUVkSGdDa0FvTUdjdHpRYVJydUFndDhCU1FfQURZN294Tm1BbHBr?oc=5",
+      "source": "경향신문",
+      "publishedAt": "2026-12-30T05:55:00+00:00",
       "category": "정치·국제",
       "headline": true,
       "rank": 3
     },
     {
-      "title": "청와대, 김정은 시정연설에 “페이스메이커로서 외교 지속” - 한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1SalB4dVU3aVU4MFdaTllVR3hjT3VpNmYxZjRNTm1kRHlZWE9zOWktWUNmRksweFdVMkFDcnhaZjJHdHlqV2xTbTEzQ0JhUTVOZFNFRll6VGhaSk5PVjVrV0FjY2pFTXdnSWliT1Z6MzZoc180?oc=5",
+      "title": "울산대도 ‘조희대 탄핵 규탄’ 결의…“빨갱이는 북한으로” 돌출 발언 눈살 - 한겨레",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE43Wjd4UE4weDc3LXVDaWluOXlDOEwyc0RzQm5pMTVkbUZxdjl6UFZUNzJvTFV5ME8tT1dIV013bHJ3VEhRX2JZbW5pMUt1cG5Qdi1CWWpwV0gyOUlVTFlZQVhZYlk?oc=5",
       "source": "한겨레",
-      "publishedAt": "2026-12-30T05:02:00+00:00",
+      "publishedAt": "2026-12-30T02:36:00+00:00",
+      "category": "정치·국제",
+      "headline": true,
+      "rank": 4
+    },
+    {
+      "title": "“예쁜 애 떡주듯 공천하나”…김민석 ‘탄핵 가점’ 발언, 당내 역풍 - 동아일보",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA2ZWNTV2tNSWx4WlVXdktLdHdoTnNmbVBPd0N2NmVqbktiZlhYSVNuNHBNakVEay1IcVhnQTNoc251Z0xselhJT19TaXlBQ1ljX0syNGM2YUI2ZVpteUt5QmZ0TF8wdnp6OGhSQkNCR2Rrc1k5cXFn0gFmQVVfeXFMTURFVEtnaW1ldkROR1BLbDBEZGFBcUR1d2t6WHUxYUE5bE9IcG9iZmFRdXh5Vl9OVFgtZkNyY0JkOGxNWGwyRFJOMlVGRkdjNWFrdXVHYnFFUWZ1YWFlYjlPSkZPV3Nn?oc=5",
+      "source": "동아일보",
+      "publishedAt": "2026-12-30T03:10:00+00:00",
       "category": "정치·국제",
       "headline": true,
       "rank": 5
     },
     {
-      "title": "김의겸 “조희대 탄핵 인용 확신? 그렇게까지는 자신 없어” - 한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1QWXlzZGFnb0ExTmpuVWJ0UjZBdlpMU3czV2tZbGtwaHctTWFNdFV1NEh1RlZUV09CV3F2VE9wMUp4THBVRWw4bGZRd2tuTGZ2SUFGSURhcThGSmNGYUt0Z3FJZkVIbUZtRkdFX2x5cnM3VlJX?oc=5",
-      "source": "한겨레",
-      "publishedAt": "2026-12-30T04:55:00+00:00",
-      "category": "정치·국제",
+      "title": "새벽 버스에서 쓰러진 승객 구한 버스 기사 \"심폐소생술 교육받은 덕\" - 조선일보",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPay1DVEhvRG51UVUzazBVOWhPZVJ6WjhiLVZzSlBMMURDcFlENjI3QlNlRXA2WUJrMlJhVFdqbVh1aG9GVUJ3RFpUREhWUXVrNU45dm45V1A0bG9kN2ZaLXZCNXBYZE5mZ0diVE1uYTk5d3hDeTV3Mk5lX3RxeWZ0TGJ5aE9CQnJUd0MybXVBb1Y?oc=5",
+      "source": "조선일보",
+      "publishedAt": "2026-12-30T01:31:00+00:00",
+      "category": "사회·사건",
       "headline": true,
       "rank": 6
     },
     {
-      "title": "새해 첫날 체감 영하 22도…전국 얼어붙는 '북극 한파' - 한국경제",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hM2wwaDVtMnFnZjZVU0xYNHdPS1o3Z3hBT3NVWEU2c0ZjVGpGNzRlTzdNNS01RDlTRTREVE9oaGhyU05YYnJDWnB1TTJSVTBJZVNhMlZCX3BIdw?oc=5",
-      "source": "한국경제",
-      "publishedAt": "2026-12-29T08:21:53+00:00",
-      "category": "사회·사건",
+      "title": "국힘 “조희대 탄핵 반대 집회 참여 ’학생 사찰’ 전모 밝혀야“ - 연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA3VjlDOVBnd3NUYkJQeUZRSGc5akJFNW1CRmlNc2tZaFBGaGJ4d1hudl9zOVdzeUhhOFNTOFg1UGN0RmNiN29uZlZwQnluUWNEbHo2ZGtZeUNDNm56dTRQYndZZUVHZTA?oc=5",
+      "source": "연합뉴스TV",
+      "publishedAt": "2026-12-30T02:51:00+00:00",
+      "category": "정치·국제",
       "headline": true,
-      "rank": 9
+      "rank": 7
     },
     {
-      "title": "러, 새해 휴전 앞두고 우크라 공세 강화…최소 9명 사망 - 뉴스1",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1tU0ZJTVhsOVhBalQzdlg3cWQ0NXh5aUNaNVZnUFVjOUxQSWkyMGFKQVllRThMZlNiTWV6UnJpQlN3S0VxZTFzLXhxY3Y1cXQzdElN?oc=5",
-      "source": "뉴스1",
-      "publishedAt": "2026-12-29T13:15:31+00:00",
-      "category": "사회·사건",
+      "title": "브라질 룰라, 쿠바 대통령에 전화…\"연대의 뜻 전해\" - 연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wVEtMYVlrcFlQeVVVdENJNDhHOG42U3VhdzFjSlhUT3Z3OHdMZDZzTjZJYUo5aGRIbzJLbDZTV3EyVUY5SnVEZEVtYWdUeEYzVVdWUVdDWUxpbknSAWBBVV95cUxOSC1vM2UwZTB2bFQxY0dINExRNVNlS19wOXFncnJxNmRlcnI3T3QwNXJxYUhEQTVJU2pHeTF1NURyQXFEYlE4RldiWnFtajZqNHUxR3dJaFNIVXJNd1AtRkM?oc=5",
+      "source": "연합뉴스",
+      "publishedAt": "2026-12-30T00:46:06+00:00",
+      "category": "정치·국제",
       "headline": true,
       "rank": 11
+    },
+    {
+      "title": "밴스, 이스라엘 안보보좌관과 이란전 향방 논의···“트럼프, 전투 재개 여전히 고려” - 경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zSkNESUxXUDlsZzY4YWJOTUduZVJxVkVjbHJuTnJFQWxfcTVLYWZrSXpCYVo5dTROYm01aHJTWVdXOXdDXzVDNEtqbEVsbXRobkZSMjhDVVJvd9IBX0FVX3lxTFBlcFBNSnBVQTdYdEtFeUtYMFdzcDkzZTdRa2t1bTJ5TU9PQlRJN1NxYktyWkFER0luZjZscFFDQ1NKRzRNaVJNM3BuTTdKMDZXQmVlU1JWcnowSkF5Z0hJ?oc=5",
+      "source": "경향신문",
+      "publishedAt": "2026-12-30T06:54:00+00:00",
+      "category": "정치·국제",
+      "headline": true,
+      "rank": 13
     },
     {
       "title": "美서 훈련하던 대만군 F-16 2대 충돌로 화재…美는 \"미군 소속\"(종합) - 연합뉴스",
@@ -63,25 +90,25 @@
       "publishedAt": "2026-12-30T03:25:24+00:00",
       "category": "사회·사건",
       "headline": true,
-      "rank": 12
-    },
-    {
-      "title": "푸틴, 핀란드 영공침범은 인정·폴란드는 부정…\"서방 갈라치기\" - 연합뉴스TV",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE55NlppZDFnb3NKQzdfaG5oR1NIR3dldXZBRDFfOGk2cTB6ai0tbTJKZHNHek40cWxYakx2UlNQVGozZl9tQjliejRSX1prV1FkeUpnRXFGMVlEYUNGYVA4bk9naFBRZUk?oc=5",
-      "source": "연합뉴스TV",
-      "publishedAt": "2026-12-29T21:11:00+00:00",
-      "category": "정치·국제",
-      "headline": true,
       "rank": 14
     },
     {
-      "title": "작년 사망자 80%가 만성질환 탓… 건강보험 진료비만 100조원 육박 - 조선일보",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTmR0YlFYV3doZ09qYWpJOEJhdFJuZ0tnT2kwVEh0U21xcFBUMUsyUTVtOU9XcWFFMVZiOUw2RHRqMl84MHhxUC1QMWJrcWZxemFDeVR1d3NMRG5iVXpQcTlYNmd0OWdMbnFtdVRrckNxdzRrclZWSWVyNHVaRVZuY1liZFcwVXl5dldMTDM5VQ?oc=5",
-      "source": "조선일보",
-      "publishedAt": "2026-12-29T15:44:00+00:00",
-      "category": "사회·사건",
+      "title": "공정위, 네이버·두나무 기업결합 불허…“경쟁 제한 우려 중대” - 한겨레",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9HeUhzTXNFU2ZZclRDYmtlNDZGT2JnVGx3WENiMEZoakhfNjl0UlJmcGNZb0xndGFYTTlqTkkyYnFIaV9Ka0g4ZGdERHZLYkEtWFJXVzhZa0Z6ZTdkUDJESHI1M1RBbXIyb0ViLUMzNzFuUQ?oc=5",
+      "source": "한겨레",
+      "publishedAt": "2026-12-30T06:59:00+00:00",
+      "category": "경제",
       "headline": true,
-      "rank": 34
+      "rank": 15
+    },
+    {
+      "title": "거침없이 달린 코스피…5000선 지키고 올해 마침표 - 한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1HUl9ZUTdYSVNzQjhZc1V6cXNoOUJDb1l5RzJ4ZzlhMVZkRjRjTWtpMXhaRXY2M1lvaW43alZ4Y0dpY3FncEN2aVUxeW5lS25xQ1dCQkFGekkxZw?oc=5",
+      "source": "한국경제",
+      "publishedAt": "2026-12-30T06:39:09+00:00",
+      "category": "경제",
+      "headline": true,
+      "rank": 16
     }
   ]
 }
