@@ -27,12 +27,7 @@ jobs:
           from urllib.parse import urlsplit, urlencode
           import re
 
-          queries={
-              '정치·국제':'(정치 OR 국회 OR 정부 OR 대통령 OR 외교 OR 국제 OR 안보 OR 선거 OR 정당) when:2d',
-              '사회·사건':'(사회 OR 사건 OR 사고 OR 경찰 OR 검찰 OR 법원 OR 재난 OR 교육 OR 노동 OR 교통) when:2d',
-              '경제':'(경제 OR 증시 OR 주가 OR 환율 OR 금리 OR 물가 OR 부동산 OR 산업 OR 기업 OR 금융 OR 수출) when:2d'
-          }
-          excluded_title=re.compile(r'축구|야구|농구|배구|골프|테니스|탁구|배드민턴|프로리그|월드컵|올림픽|KBO|K리그|MLB|NBA|EPL|챔피언스리그|스포츠|손흥민|이강인|김민재|류현진|프로야구|홈런|선발투수|득점왕|리그 우승|연예|아이돌|걸그룹|보이그룹|예능|컴백|열애설|시청률',re.I)
+          excluded_title=re.compile(r'축구|야구|농구|배구|골프|테니스|탁구|배드민턴|프로리그|월드컵|올림픽|KBO|K리그|MLB|NBA|EPL|챔피언스리그|스포츠|손흥민|이강인|김민재|류현진|프로야구|홈런|선발투수|득점왕|리그 우승|연예|아이돌|걸그룹|보이그룹|예능|컴백|열애설|시청률|스케이트|빙상|아이스하키|럭비|핸드볼|당구|볼링|KOVO|V리그|V-리그|KBL|WKBL|WK리그|FIFA|UFC|F1|LPGA|PGA|시즌\s*우승|경기력|선수단|감독\s*(선임|경질)|\[부고\]|부친상|모친상|장인상|\[인사\]|업무협약|표창\s*수상|우수기업\s*선정|지역축제|축제\s*개막|홍보대사|기획전|신제품\s*출시|할인\s*행사|행운권|운세|로또',re.I)
           excluded_source=re.compile(r'스포츠|엑스포츠|스포티비|스포탈|OSEN|스타뉴스|텐아시아|뉴스엔|마이데일리|일간스포츠|엠스플|연예|디스패치|스포츠조선|스포츠동아',re.I)
           aliases=["연합뉴스","연합뉴스TV","뉴스1","뉴시스","KBS","KBS 뉴스","MBC","MBC 뉴스","iMBC","SBS","SBS 뉴스","YTN","JTBC","JTBC 뉴스","채널A","채널A 뉴스","TV조선","TV조선 뉴스","MBN","MBN 뉴스","CBS","노컷뉴스","CBS노컷뉴스","조선일보","중앙일보","동아일보","한겨레","경향신문","한국일보","국민일보","서울신문","세계일보","문화일보","매일경제","매일경제신문","한국경제","한국경제신문","서울경제","서울경제신문","머니투데이","이데일리","아시아경제","헤럴드경제","조선비즈","한국경제TV","SBS Biz","한국경제TV 뉴스","한경닷컴"]
           def norm_name(s):
@@ -48,60 +43,46 @@ jobs:
               return ''
           items=[]
           seen=set()
-          successes=0
-          buckets={}
-          feeds=[('헤드라인',None)]+list(queries.items())
-          for category,query in feeds:
-              params={'q':query,'hl':'ko','gl':'KR','ceid':'KR:ko'}
-              url=('https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko' if query is None else 'https://news.google.com/rss/search?'+urlencode(params))
-              req=urllib.request.Request(url,headers={'User-Agent':'JionDashboard/1.0','Accept':'application/rss+xml, application/xml'})
+          url='https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko'
+          req=urllib.request.Request(url,headers={'User-Agent':'JionDashboard/1.0','Accept':'application/rss+xml, application/xml'})
+          with urllib.request.urlopen(req,timeout=25) as r:
+              root=ET.fromstring(r.read(2_000_000))
+          now=datetime.now(timezone.utc)
+          for rank,x in enumerate(root.findall('./channel/item')[:35],start=1):
+              title=(x.findtext('title') or '').strip()
+              link=(x.findtext('link') or '').strip()
+              source=(x.findtext('source') or '').strip()
+              headline=title.rsplit(' - ',1)[0]
+              if excluded_title.search(headline) or excluded_source.search(source) or norm_name(source) not in major:
+                  continue
+              category=infer_category(headline)
+              if not category:
+                  continue
               try:
-                  with urllib.request.urlopen(req,timeout=25) as r:
-                      root=ET.fromstring(r.read(2_000_000))
-                  candidates=[]
-                  for x in root.findall('./channel/item'):
-                      title=(x.findtext('title') or '').strip()
-                      link=(x.findtext('link') or '').strip()
-                      source=(x.findtext('source') or 'Google News').strip()
-                      headline=title.rsplit(' - ',1)[0]
-                      if excluded_title.search(headline) or excluded_source.search(source) or norm_name(source) not in major:
-                          continue
-                      try:
-                          published=parsedate_to_datetime(x.findtext('pubDate')).astimezone(timezone.utc).isoformat()
-                      except (ValueError,TypeError,AttributeError):
-                          continue
-                      actual_category=infer_category(headline) if query is None else category
-                      if title and actual_category and urlsplit(link).scheme in ('http','https'):
-                          candidates.append(dict(title=title,link=link,source=source,publishedAt=published,category=actual_category,headline=query is None))
-                  candidates.sort(key=lambda x:x['publishedAt'],reverse=True)
-                  count=0
-                  for x in candidates:
-                      key=x['title'].rsplit(' - ',1)[0]
-                      if key in seen or x['link'] in seen or buckets.get(x['category'],0)>=12:
-                          continue
-                      seen.update((key,x['link']))
-                      items.append(x)
-                      buckets[x['category']]=buckets.get(x['category'],0)+1
-                      count+=1
-                      if count>=(15 if query is None else 12):
-                          break
-                  successes+=1
-                  print(category, count)
-              except Exception as exc:
-                  print(category, 'feed unavailable',type(exc).__name__)
-          items.sort(key=lambda x:(x['headline'],x['publishedAt']),reverse=True)
-          if not items or successes<2:
-              raise RuntimeError('Not enough news feeds; keeping previous news.json')
+                  published=parsedate_to_datetime(x.findtext('pubDate')).astimezone(timezone.utc)
+              except (ValueError,TypeError,AttributeError):
+                  continue
+              if now-published>timedelta(days=2) or not headline or urlsplit(link).scheme not in ('http','https'):
+                  continue
+              if headline in seen or link in seen:
+                  continue
+              seen.update((headline,link))
+              items.append(dict(title=title,link=link,source=source,publishedAt=published.isoformat(),category=category,headline=True,rank=rank))
+              if len(items)>=12:
+                  break
+          if not items:
+              raise RuntimeError('No qualifying top headlines; keeping previous news.json')
+          print('Selected top headlines:',len(items))
           path=Path('news.json')
           now=datetime.now(timezone.utc)
           if path.exists():
               try:
                   old=json.loads(path.read_text(encoding='utf-8'))
-                  if old.get('scope')=='major-headlines-v2' and old.get('items')==items and now-datetime.fromisoformat(old['fetchedAt'])<timedelta(minutes=60):
+                  if old.get('scope')=='ranked-top-v3' and old.get('items')==items and now-datetime.fromisoformat(old['fetchedAt'])<timedelta(minutes=60):
                       raise SystemExit(0)
               except (ValueError,KeyError,TypeError):
                   pass
-          path.write_text(json.dumps({'scope':'major-headlines-v2','fetchedAt':now.isoformat(),'items':items},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          path.write_text(json.dumps({'scope':'ranked-top-v3','fetchedAt':now.isoformat(),'items':items},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           PY
       - name: Save feed snapshot
         run: |
