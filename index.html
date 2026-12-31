@@ -110,35 +110,55 @@ let airOpen=false;function updateAir(){let b=$('airBadge');b.hidden=!cfg.airTogg
 $('airBadge').onclick=()=>{airOpen=!airOpen;updateAir()};async function loadAir(){if(!cfg.airToggle){updateAir();return}let seq=weatherSeq;try{let j=await fetchJSON('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+cfg.lat+'&longitude='+cfg.lon+'&current=pm10,pm2_5&timezone=Asia%2FSeoul');if(seq!==weatherSeq)return;if(Number.isFinite(j.current?.pm10)&&Number.isFinite(j.current?.pm2_5))airData=j.current;else throw Error('empty');}catch(e){if(seq!==weatherSeq)return;airData=null}updateAir()}
 let newsBusy=false,newsLastAttempt=0,newsFeedState='',newsRetry=0;
 const feedUrl='https://raw.githubusercontent.com/jion08/toss_homedash/main/news.json';
+const googleNewsBase='https://news.google.com/rss';
+const googleNewsParams='hl=ko&gl=KR&ceid=KR:ko';
+const googleNewsFeeds=[
+ {url:googleNewsBase+'?'+googleNewsParams,headline:true},
+ {url:googleNewsBase+'/search?q='+encodeURIComponent('정치 OR 정부 OR 국회 OR 외교 OR 사회 OR 사건 when:6h')+'&'+googleNewsParams,headline:false},
+ {url:googleNewsBase+'/search?q='+encodeURIComponent('경제 OR 금융 OR 증시 OR 산업 OR 국제 when:6h')+'&'+googleNewsParams,headline:false}
+];
 function pubMs(v){if(!v)return 0;let t=String(v);if(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(t))t=t.replace(' ','T')+'Z';return Date.parse(t)||0}
 function newsDate(v){return new Intl.DateTimeFormat('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(v))}
-const excludedNewsTitle=/축구|야구|농구|배구|골프|테니스|탁구|배드민턴|프로리그|월드컵|올림픽|KBO|K리그|MLB|NBA|EPL|챔피언스리그|스포츠|손흥민|이강인|김민재|류현진|프로야구|홈런|선발투수|득점왕|리그 우승|연예|아이돌|걸그룹|보이그룹|예능|컴백|열애설|시청률|스케이트|빙상|아이스하키|럭비|핸드볼|당구|볼링|KOVO|V리그|V-리그|KBL|WKBL|WK리그|FIFA|UFC|F1|LPGA|PGA|시즌\s*우승|경기력|선수단|감독\s*(선임|경질)|\[부고\]|부친상|모친상|장인상|\[인사\]|업무협약|표창\s*수상|우수기업\s*선정|지역축제|축제\s*개막|홍보대사|기획전|신제품\s*출시|할인\s*행사|행운권|운세|로또/i;
+const excludedNewsTitle=/축구|야구|농구|배구|골프|테니스|탁구|배드민턴|프로리그|월드컵|올림픽|KBO|K리그|MLB|NBA|EPL|챔피언스리그|스포츠|손흥민|이강인|김민재|류현진|프로야구|홈런|선발투수|득점왕|리그 우승|연예|아이돌|걸그룹|보이그룹|예능|컴백|열애설|시청률|스케이트|빙상|아이스하키|럭비|핸드볼|당구|볼링|KOVO|V리그|V-리그|KBL|WKBL|WK리그|FIFA|UFC|F1|LPGA|PGA|시즌\s*우승|경기력|선수단|감독\s*(선임|경질)|\[부고\]|부친상|모친상|장인상|\[인사\]|업무협약|표창\s*수상|우수기업\s*선정|지역축제|축제\s*개막|홍보대사|기획전|신제품\s*출시|할인\s*행사|행운권|운세|로또|프로축구|프로농구|프로배구|원클럽맨|연봉협상|트레이드|포스트시즌|스토브리그|\bFA\b|자유계약선수|전지훈련|타율|홈런왕|승점|득점왕|선수 영입|선수 계약|경기 결과/i;
 const excludedNewsSource=/스포츠|엑스포츠|스포티비|스포탈|OSEN|스타뉴스|텐아시아|뉴스엔|마이데일리|일간스포츠|엠스플|연예|디스패치/i;
 const majorNewsNames=new Set(["연합뉴스","연합뉴스TV","뉴스1","뉴시스","KBS","KBS 뉴스","MBC","MBC 뉴스","iMBC","SBS","SBS 뉴스","YTN","JTBC","JTBC 뉴스","채널A","채널A 뉴스","TV조선","TV조선 뉴스","MBN","MBN 뉴스","CBS","노컷뉴스","CBS노컷뉴스","조선일보","중앙일보","동아일보","한겨레","경향신문","한국일보","국민일보","서울신문","세계일보","문화일보","매일경제","매일경제신문","한국경제","한국경제신문","서울경제","서울경제신문","머니투데이","이데일리","아시아경제","헤럴드경제","조선비즈","한국경제TV","SBS Biz","한국경제TV 뉴스","한경닷컴"].map(x=>x.toLowerCase().replace(/[^a-z0-9가-힣]/g,'')));
 const isMajorNews=s=>majorNewsNames.has(String(s||'').toLowerCase().replace(/[^a-z0-9가-힣]/g,''));
 function inferNewsCategory(t){if(/경제|금리|환율|증시|주가|코스피|코스닥|금융|물가|부동산|산업|기업|수출|소비|반도체|세금|예산|연금|투자|은행|물류/.test(t))return '경제';if(/사건|사고|경찰|검찰|법원|수사|재판|화재|재난|폭행|범죄|구속|사망|피해|교육|노동|교통|기상|한파|병원|의료|지진|대설|폭설/.test(t))return '사회·사건';if(/정치|국회|정부|대통령|외교|국제|안보|선거|정당|장관|총리|청와대|여당|야당|민주당|국민의힘|미국|중국|일본|러시아|우크라이나|북한|정상|협상|전쟁|군사|트럼프|푸틴|탄핵|헌재/.test(t))return '정치·국제';return ''}
-function parseNews(items){let seen=new Set();return (items||[]).slice(0,35).map(x=>{let title=String(x.title||'').trim(),i=title.lastIndexOf(' - '),link='';try{let u=new URL(x.link);if(['https:','http:'].includes(u.protocol))link=u.href}catch(e){}let source=String(x.source||'');if(i>0){source=source||title.slice(i+3);title=title.slice(0,i)}return{title,source:source||'Google News',link,category:x.category||inferNewsCategory(title),headline:x.headline===true,rank:Number(x.rank)||0,published:pubMs(x.publishedAt||x.pubDate)}}).filter(x=>{if(!x.title||!x.link||!x.category||excludedNewsTitle.test(x.title)||excludedNewsSource.test(x.source)||!isMajorNews(x.source)||seen.has(x.title))return false;seen.add(x.title);return true}).filter(x=>x.published&&Date.now()-x.published<172800000).slice(0,12)}
+function parseNews(items){return (items||[]).slice(0,100).map((x,k)=>{let title=String(x.title||'').trim(),i=title.lastIndexOf(' - '),link='';try{let u=new URL(x.link);if(['https:','http:'].includes(u.protocol))link=u.href}catch(e){}let source=String(x.source||'');if(i>0){source=source||title.slice(i+3);title=title.slice(0,i)}return{title,source:source||'Google News',link,category:x.category||inferNewsCategory(title),headline:x.headline===true,rank:Number(x.rank)||k+1,published:pubMs(x.publishedAt||x.pubDate)}}).filter(x=>x.title&&x.link&&x.category&&!excludedNewsTitle.test(x.title)&&!excludedNewsSource.test(x.source)&&isMajorNews(x.source)&&x.published&&Date.now()-x.published<43200000&&x.published<=Date.now()+300000)}
+function selectFreshNews(items,now=Date.now()){
+ const key=t=>t.toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
+ const score=x=>Math.floor(Math.max(0,now-x.published)/7200000)*100+(x.headline?0:35)+Math.min(x.rank,30);
+ let seen=new Set(),sources=new Map(),chosen=[];
+ const ranked=items.filter(x=>now-x.published<43200000&&x.published<=now+300000).sort((a,b)=>score(a)-score(b)||b.published-a.published);
+ for(const x of ranked){let k=key(x.title);if(seen.has(k)||seen.has(x.link)||(sources.get(x.source)||0)>=3)continue;seen.add(k);seen.add(x.link);sources.set(x.source,(sources.get(x.source)||0)+1);chosen.push(x);if(chosen.length>=12)break}
+ const fresh=chosen.filter(x=>now-x.published<21600000);return fresh.length?fresh:chosen;
+}
 function renderNews(){const x=news[ni];if(!x)return;$('headline').textContent=x.title;$('source').textContent=x.category+' · '+x.source+(x.published?' · '+newsDate(x.published):'');if(x.link){$('newsLink').href=x.link}else $('newsLink').removeAttribute('href')}
 function rotateNews(){if(news.length<2||sleeping||!$('settings').hidden)return;clearTimeout(transitionTimer);$('headline').className='headline out';transitionTimer=setTimeout(()=>{ni=(ni+1)%news.length;renderNews();$('headline').className='headline in';requestAnimationFrame(()=>requestAnimationFrame(()=>$('headline').className='headline'))},330)}
 async function loadNews(force=false){
  if(newsBusy)return;newsBusy=true;newsLastAttempt=Date.now();$('newsRefresh').disabled=true;
  const seq=++newsSeq;let list=[],via='',feedTime=0;
  try{
-  try{const j=await fetchJSON(feedUrl+'?v='+Math.floor(Date.now()/300000));const p=j.scope==='ranked-top-v3'?parseNews(j.items):[];const stamp=pubMs(j.fetchedAt);if(p.length&&stamp){list=p;feedTime=stamp;via='GitHub RSS'}}catch(e){}
-  if(!list.length||Date.now()-feedTime>90*60000){
-   try{const rss=encodeURIComponent('https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko');const j=await fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+rss);const p=parseNews(j.items);if(p.length&&(!list.length||Math.max(...p.map(x=>x.published))>Math.max(...list.map(x=>x.published)))){list=p;via='RSS2JSON';feedTime=0}}catch(e){}
-  }
+  const v='?v='+Math.floor(Date.now()/300000);
+  const staticJobs=[feedUrl+v,'./news.json'+v].map(url=>fetchJSON(url).then(j=>{if(!['ranked-top-v3','ranked-fresh-v4'].includes(j.scope))return null;return {items:parseNews(j.items),stamp:pubMs(j.fetchedAt)}}));
+  const liveJobs=googleNewsFeeds.map(f=>fetchJSON('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.url)).then(j=>parseNews((j.items||[]).map((x,i)=>({...x,headline:f.headline,rank:i+1})))));
+  const [statics,lives]=await Promise.all([Promise.allSettled(staticJobs),Promise.allSettled(liveJobs)]);
+  if(seq!==newsSeq)return;
+  const snapshots=statics.filter(r=>r.status==='fulfilled'&&r.value).map(r=>r.value);
+  const live=lives.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
+  const cached=snapshots.flatMap(s=>s.items);feedTime=Math.max(0,...snapshots.map(s=>s.stamp));
+  list=selectFreshNews([...live,...cached]);via=live.length?'RSS+GitHub':'GitHub RSS';
   if(seq!==newsSeq)return;if(!list.length)throw Error('empty');
   const before=news.map(x=>x.title+'|'+x.link).join('\n'),after=list.map(x=>x.title+'|'+x.link).join('\n');const shown=news[ni]?.link;const same=before===after;
   clearTimeout(transitionTimer);news=list;ni=same?Math.max(0,news.findIndex(x=>x.link===shown)):0;
   $('headline').className='headline';renderNews();
-  const old=(Date.now()-Math.max(...list.map(x=>x.published))>12*3600000);
-  newsFeedState=(via==='GitHub RSS'&&feedTime?'원본 조회 '+newsDate(feedTime):'RSS 캐시')+(same?' · 새 기사 없음':'');
-  $('newsUpdated').textContent=(old?'최근 기사 오래됨 · ':'')+(via==='GitHub RSS'&&feedTime?'원본 '+newsDate(feedTime):'확인 '+koreanTime(new Date()))+(same?' · 변경 없음':'');
-  $('newsUpdated').title=newsFeedState+' / 확인 '+new Date().toLocaleString('ko-KR');
+  const newest=Math.max(...list.map(x=>x.published)),old=Date.now()-newest>6*3600000;
+  newsFeedState=via+' · 최신 기사 '+newsDate(newest)+(feedTime?' · 저장본 '+newsDate(feedTime):'');
+  $('newsUpdated').textContent=(old?'오래된 기사 · ':'')+'최신 '+newsDate(newest)+(same?' · 변경 없음':'');
+  $('newsUpdated').title=newsFeedState+' / 조회 '+new Date().toLocaleString('ko-KR');
   clearTimeout(newsRetry);
  }catch(e){
-  if(seq!==newsSeq)return;if(!news.length){$('headline').textContent='뉴스를 불러오지 못했습니다.';$('source').textContent='Google News';$('newsLink').removeAttribute('href')}
+  if(seq!==newsSeq)return;if(!news.length||news.every(x=>Date.now()-x.published>=43200000)){news=[];$('headline').textContent='최근 주요 뉴스를 불러오지 못했습니다.';$('source').textContent='Google News';$('newsLink').removeAttribute('href')}
   $('newsUpdated').textContent='뉴스 갱신 실패 · '+koreanTime(new Date());$('newsUpdated').title='5분 뒤 다시 시도합니다.';
   clearTimeout(newsRetry);newsRetry=setTimeout(loadNews,300000);
  }finally{newsBusy=false;$('newsRefresh').disabled=false}
