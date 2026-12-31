@@ -1,78 +1,114 @@
 {
   "scope": "ranked-fresh-v4",
-  "fetchedAt": "2026-12-31T11:40:53.671331+00:00",
+  "fetchedAt": "2026-12-31T19:06:48.785552+00:00",
   "items": [
     {
-      "title": "트럼프 이란 다시 때리나…유가 5% 폭등, 금리인상 공포 - 한국경제",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5OdDBrUnNLNkNLcDdIQVlqN0lUcGxPSm5zNmlidUNnZnRjSWJINURtOVE2cGRCVkJBMUdoNm50b3hsdnRJVnhpcGprYm5mbGdqQVc3TWNaM0tIdw?oc=5",
+      "title": "AI 거품·국가부채·패권 전쟁…세계경제 흔들 '회색 코뿔소' 온다 - 한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE93MENWOUZjQXhVbU9oWDA0aDluc3pEUk1pM1BWQnRnb1Nyclh1cUxYRlFjRVU5UXBsVGVfQi12X19sMlNhM1FUR1hONVBTSlpUbDZFTTlpMEtuQQ?oc=5",
       "source": "한국경제",
-      "publishedAt": "2026-12-31T10:07:32+00:00",
+      "publishedAt": "2026-12-31T18:20:00+00:00",
       "category": "경제",
-      "headline": true,
-      "rank": 13
+      "headline": false,
+      "rank": 2
     },
     {
-      "title": "대학생 공동행동 “여당, 전향적 태도변화 없으면 1월8일 2차 총궐기” - 한겨레",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE55RGY1bFF2RWZTLUc3aHVxa0ZjVGJVcE1YVVpZYTctNEtLNm1FWkNpTlpnWEVhc3B3YjR6c1lqbWJBRFhKOWVjYlV5OUJVQS1FZzhkQ0NiS0FIcUN3NElsQU96U1NMNXpWY21XRkZLMVNnZw?oc=5",
-      "source": "한겨레",
-      "publishedAt": "2026-12-31T07:56:00+00:00",
+      "title": "정부, 2차 공공기관 이전 140곳 우선 고시… 한은·농협 등 34곳은 법 개정 뒤 - 머니투데이",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1SNmR0eEJTRmh0MndZUTZJc3h6NDc2Rlo0bi14em5DUE94OG80TGxFM3BIVDdoMXJpaFhHQVljcTljZnM3S1UwWEtEOTRkN3VFaGVISWczMUhMOG5GVnVsbHNVeS1uSVJianfSAW9BVV95cUxQZ05UR25NYkxWNXdNeHBnclFmRGc2WU9mb3RDVm5tSENQc3liLUgwTFlMZE9MN0V5U3lkNEEzMkM1SnNJYmh5amVORnhhMDFQel9ucEFBbDlTaHRwaXAzVURRQlVYVWE0ckoyLVdGWlk?oc=5",
+      "source": "머니투데이",
+      "publishedAt": "2026-12-31T17:59:37+00:00",
       "category": "정치·국제",
-      "headline": true,
-      "rank": 1
+      "headline": false,
+      "rank": 44
     },
     {
-      "title": "與홍기원 \"보완수사권·조희대 탄핵 등 강행 누적…반성 모습 보여야\" - 연합뉴스TV",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE92STFUclJPcnZ6d2FwQWtESnpQaWxOang2czNSVXZaU1U1S1g3MjBEX0Y4MGk4RzdWZnlCdGItR1lBWExOenFfWXJ4b041a2ZCRS1KYmdDbjYzaFpzQ3VZMzJIY2VrMEE?oc=5",
+      "title": "[신년사] 김민석 \"민생 최우선 정치 실현…모두의 성장에 총력\" - 연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5VNEc2UFJRN2pDNGRNWmtTWDZpUTN1MnFVcnNDbWNHR3ZTc1FoU0VFdXR1RXREZVpFcFhSSXVCOTVHSHN4WHVMcnRSRm1xLThheTRjblhpWUpSRVRrMlVhSzRlMGtXOVE?oc=5",
       "source": "연합뉴스TV",
-      "publishedAt": "2026-12-31T09:37:00+00:00",
-      "category": "사회·사건",
-      "headline": true,
+      "publishedAt": "2026-12-31T16:04:30+00:00",
+      "category": "정치·국제",
+      "headline": false,
       "rank": 3
     },
     {
-      "title": "이 대통령 국힘에 “국민 삶·국가 미래 망쳐서야 되겠나”…일몰법 처리 촉구 - 한겨레",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9GSk5xUGhuc0l0dFpURk5jUldDbUVyWWxXcEpkMUE2M0h2dktidmV6ZlYzM2hfdTJMalU3OGJ1NWt4UWIyOUtBVzBkV2lmRnVpR25ZZHJDSVBWZEQzamVwb19XNFQtc1RvcmZFSnJ2dy11T0Ft?oc=5",
-      "source": "한겨레",
-      "publishedAt": "2026-12-31T08:31:00+00:00",
-      "category": "정치·국제",
-      "headline": true,
-      "rank": 5
-    },
-    {
-      "title": "李 ‘대구 홀대론’ 반박하자… 추경호 “대통령이 가짜뉴스” - 조선일보",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRUY3NEgtWk9pRy14bnR1bGdReE93UkRJVFFhUU9EMDY0Z2ktUkVQMXdqQXhrMEZ3RGY2SGxJN1RkNFY1UmJpZHZ1aTBRMGhSMWNNTU00cVB2OVhOY3FYUERZSHdxQ3I0dm8tZFR0UUdNRlpPSVlPa3M3cGIxcGFnRmtmQzMwbU5iV2U4TjBrWWE?oc=5",
-      "source": "조선일보",
-      "publishedAt": "2026-12-31T09:22:00+00:00",
-      "category": "정치·국제",
-      "headline": true,
-      "rank": 7
-    },
-    {
-      "title": "美정보당국 “쿠바 붕괴 조짐 없다”…난감해진 트럼프 - 동아일보",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1tZ3djRTYyTGpMNGI5UTNST3pRMHVPWTFqSGp1MkRZT3YzU1NUazF3VzFod3VLbVJkeC1DMFd3cm0tSk1BdE1XUVAxOGQ5Mlc3eUt1anBvWDY4Mmp5SjItTTRRdW8tOWdjb0dZVjNITTZiS0XSAWZBVV95cUxPbklkLTNxSnZHQ1huZXhkbnktZnFZVEs4UVp0eV9SdUVscWhEWTB1LXI4VUktaVMyR0ZUbWo1bENqNDlrSFhGdEY1X1JhOWQ4UEI5bERqSlhaUmI5eWd6SjlVN2RNaFE?oc=5",
-      "source": "동아일보",
-      "publishedAt": "2026-12-31T07:12:00+00:00",
-      "category": "정치·국제",
-      "headline": true,
-      "rank": 11
-    },
-    {
-      "title": "트럼프·푸틴, 우크라 평화협상 재개 합의···러·우 포로 교환 이어져 - 경향신문",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Ncy1sSDJFX1N3ZTRHZ2xoM2JKV0Z0ZW9zbVZtZjAxMVZmQkZjWXR1WGJmRUc3UVdFRVhSQS1ZcVU0aFhWWk9ITzdkVDVMRUtSeFBZd25ERWk4UdIBX0FVX3lxTE5MeXZjTDg1WlJtY1lNUXdZSXAzc1RWVmF5ZE4tRXJYNXhRU2V6d3JSb29SSmlVd1RjeE5VenlsQjJWRmN6TkhtRmRXU3dUWnlQVndBbFFxWXdiUWE0WDdB?oc=5",
-      "source": "경향신문",
-      "publishedAt": "2026-12-31T05:49:00+00:00",
-      "category": "정치·국제",
-      "headline": true,
-      "rank": 14
-    },
-    {
-      "title": "英 BBC가 김민수 몸값 다시 매겼다! \"지난여름 이적료가 헐값\"...165억 투자 대성공, 韓 20세 신성의 미친 존재감 - 머니투데이",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB1YXE2VDlla1ZLaGh4X3M4d1IxLUFJRmR6Ull5RGZhR01yU1kySTFrNUYxZmhORHYwenZuYnBMWXZ1UUlBWXpyLVlHNjFZRU9lWmZ4dkFPUXItYkR4dmZOYnNLRV9MZllaWlHSAW9BVV95cUxOamtWdUdvUWhfMzFRZm9GVExHMTFsOWItRnM5Uy1qWUtBZUtJQjVJWHZmVXFGQVNKNmwtQUN0THpoS0prSEt5MzZER0RHeU8tSkpwY21QTW5OMjRhR0c1ZlBnaEQ3WWFlTEpKek1QM0U?oc=5",
-      "source": "머니투데이",
-      "publishedAt": "2026-12-31T06:30:00+00:00",
+      "title": "시진핑, 신년사서 \"작년 중국 경제 4.6% 성장\" - 연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5yQjRBTVJidmVGNVRJOXA3N2FLOGRDSWU5OVVTOVd1SkFQRUNoUkd0LTliWVI2NWlWNU45SDNCWUpUcGh2cnlfWU02MkJnRjlTb19kRXdCaFN3WHFqNVdNbHhBeG1ZUHM?oc=5",
+      "source": "연합뉴스TV",
+      "publishedAt": "2026-12-31T17:01:00+00:00",
       "category": "경제",
-      "headline": true,
-      "rank": 28
+      "headline": false,
+      "rank": 4
+    },
+    {
+      "title": "뉴욕증시 하락 출발…유가 5%대 급등에 구릿값까지 올라 - KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB2bE1fZ1M2UlZ1eDF4RmZ4Q1FiQTk4aC0wdi1xc1A0NmtXejlGelRJUnNNT3Z0WVc2WDQ4cTZqQy1jNDdUYVlROVFCYUlOV1Rzczd3d1ZTZXRWM28?oc=5",
+      "source": "KBS 뉴스",
+      "publishedAt": "2026-12-31T15:17:00+00:00",
+      "category": "경제",
+      "headline": false,
+      "rank": 12
+    },
+    {
+      "title": "[김원배의 시선] 18년 전 미네르바 사건이 던지는 질문 - 중앙일보",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LNUpXczY5c3otX21leGpGTFdmb1loZ19iTkFEUDhYZFRjLUsxbEhzbHdZU2JrNXVSY2lodHcyR0dfVFNEVzQ3bnBHekdsV0xERXJrQ1BR?oc=5",
+      "source": "중앙일보",
+      "publishedAt": "2026-12-31T15:15:00+00:00",
+      "category": "사회·사건",
+      "headline": false,
+      "rank": 21
+    },
+    {
+      "title": "曺측 “직무정지 효력정지 가처분 초안 작성”… 국회측 “탄핵심판 늦추려 노골적 시간 끌기” - 동아일보",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1Nd3IxVFpvQ09vVHZPbkNGT2JTZ3pzUjZGMHZWX0dKelNaODVOMGpuX0xOS1NFY1JRbzZzSzBwZFp3UVMzQ05CRkNuMlkwT2RUa2NDbkIxa2ZKajFMUXFZOVVuN2pGOGgxa2tpS3hoQVRUa211UFHSAWZBVV95cUxQNWpleV9sTHRTZ0h6bUE3cWlZa0lpbTFqeERsVFVOMlJNUFZTbzBaOTJLRW9uZjJHZGhwWVBiR0swUTNGbW5FR0lmSVZsQ21yNUZsWGNveklnak0yY3UwNUxxR3c5alE?oc=5",
+      "source": "동아일보",
+      "publishedAt": "2026-12-31T16:40:00+00:00",
+      "category": "정치·국제",
+      "headline": false,
+      "rank": 76
+    },
+    {
+      "title": "美, 휴머노이드 산업현장 실전배치 가속… 中은 전기차 공급망 업고 출하량 1~5위 - 동아일보",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBnS0h5a3k1N2tNZjJKSC1uQml5bURKMXZjaldya004b1NHX29aTE4zZlg2dmx3MC1mcTY0eTJZcEE5OUhOU2lEUE1RNjlMbVlMa083dHlIcEUyRkJDNTNSWW9UWWN4WDhLemFyQlgxVXZtLXhaVl84TDJhbnZWQdIBZkFVX3lxTE5sdjlXQ1pnSUgxbEhRT1hCbjhNaEZRYXEtcm5OTndCYTRrUlV3ZEZKZjFvcF9nVE9TeWlTT1BmMXB0amZUanFVQUpCcnFSSUczLV9zV1lUOFFJd3d1LXZWZk1uMFcwUQ?oc=5",
+      "source": "동아일보",
+      "publishedAt": "2026-12-31T16:40:00+00:00",
+      "category": "경제",
+      "headline": false,
+      "rank": 33
+    },
+    {
+      "title": "AI 과잉투자 우려·연준 금리인상 겹쳐…뉴욕증시, 4년 만에 최저 상승률 전망 - 뉴스1",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ocEE2QV9mcFNjWEpCR3U1VENQcllaczg3cnYzTzRWemhjNW01RzE1OWJsZjQ1NXJBVzZyQ21uTUxvWWp0aVZWUEl6WFE1WG9oaS12ejVDZnlPZklxTlg1LTRHdE5fUEE?oc=5",
+      "source": "뉴스1",
+      "publishedAt": "2026-12-31T15:54:57+00:00",
+      "category": "경제",
+      "headline": false,
+      "rank": 78
+    },
+    {
+      "title": "민주화 이뤄냈지만… 민주주의 흔든 운동권 ‘불통 정치’ - 조선일보",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZ1loTVF2b1MzdlNRVTNQVTN1UTdNaXlCX0Q5NTFrMmxxTDJFbXk1UlFGWFlDeUJCQnM3ZVRoWDhKR2JvU0xNRGp0MXp5WVVtR1RGRTkycmpVSjVTVzBiSktEZEhQX1RocEVrNllsVmVQcDBfaGpPLU92LXNWanFQb0RXTW1IUUEyNkZWcjJ3bC0?oc=5",
+      "source": "조선일보",
+      "publishedAt": "2026-12-31T15:51:00+00:00",
+      "category": "정치·국제",
+      "headline": false,
+      "rank": 32
+    },
+    {
+      "title": "2026년 세계 증시 승자는 누구?…불가리아 2배 뛰고 美 8% 그쳐 - 이데일리",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOU2c4ZXpLMGZaWVhCelphUGNqa1AyNkljdV9BbzhCc1ItZ29ibU5zc2tQZmg2ZVZzRDVxT2I4U3NVcjk1a0lwTVRHX29yckRNMGxud3AzUnUyX1c3TEJWQUdwS1lLeVVEWk5ITlVDaFhSMkwyWFBNdEh4NFk2cGtObQ?oc=5",
+      "source": "이데일리",
+      "publishedAt": "2026-12-31T15:50:57+00:00",
+      "category": "경제",
+      "headline": false,
+      "rank": 53
+    },
+    {
+      "title": "[사설] 탄핵으로 국정 흔들 땐 언제고 국회 하루 이틀 차질에 농성 - 조선일보",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUmQ0Q0N6ODlKZ0FWdHdjZllpdmtIeWtmS2p3UFU2ZU1lNG9SX3M2Xy01ZC1lVzFCbzZLQlVPd0FELVZYVDdPSGV1WEpiQkg5aktaNkF4ZDh1cUlVd2xzUkpTeXBNalJRb2xOTXpab1RwcTZoTGpyRlZBMHdWRWR6aWxxYjVyZw?oc=5",
+      "source": "조선일보",
+      "publishedAt": "2026-12-31T15:10:00+00:00",
+      "category": "정치·국제",
+      "headline": false,
+      "rank": 50
     }
   ]
 }
