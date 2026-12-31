@@ -1,7 +1,8 @@
 """Fetch official station coordinates and observations. Never store the API key."""
 import json
 import os
-import sys
+import time
+from urllib.error import HTTPError, URLError
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urlencode, unquote
@@ -15,30 +16,54 @@ KST = timezone(timedelta(hours=9))
 def fail(message):
     raise SystemExit(message)
 
-def rows(endpoint, **params):
-    out = []
-    for page in range(1, 15):
-        query = urlencode(dict(serviceKey=KEY, returnType="json", numOfRows=1000, pageNo=page, **params))
+class FetchError(Exception):
+    pass
+
+def request_page(endpoint, page, params):
+    label = endpoint.rsplit("/", 1)[-1]
+    query = urlencode(dict(serviceKey=KEY, returnType="json", numOfRows=1000, pageNo=page, **params))
+    for attempt in range(1, 4):
+        retry = True
         try:
-            req = Request(ROOT + endpoint + "?" + query, headers={"User-Agent": "TossHomeDashboard/1.0"})
-            with urlopen(req, timeout=35) as response:
+            req = Request(ROOT + endpoint + "?" + query, headers={"User-Agent": "TossHomeDashboard/1.0", "Accept": "application/json"})
+            with urlopen(req, timeout=30) as response:
                 payload = json.load(response)
             data = payload["response"]
-            if str(data["header"]["resultCode"]) not in ("00", "0"):
-                fail("AirKorea refused request. Check the API subscription and key.")
+            code = str(data["header"]["resultCode"])
+            if code not in ("00", "0"):
+                safe_code = code if code.isdigit() and len(code) <= 3 else "unknown"
+                retry = safe_code not in ("20", "21", "22", "30", "31", "32", "33")
+                raise FetchError("API result code " + safe_code)
             body = data["body"]
             items = body["items"]
             total = int(body["totalCount"])
-        except Exception:
-            fail("AirKorea request failed. Check the API subscription and key.")
-        if not isinstance(items, list):
-            fail("Unexpected AirKorea response.")
+            if not isinstance(items, list):
+                raise FetchError("unexpected response format")
+            return items, total
+        except HTTPError as e:
+            reason = "HTTP " + str(e.code)
+            retry = e.code in (408, 425, 429) or e.code >= 500
+        except (TimeoutError, URLError) as e:
+            reason = "network timeout" if isinstance(e, TimeoutError) or isinstance(getattr(e,"reason",None), TimeoutError) else "network error"
+        except FetchError as e:
+            reason = str(e)
+        except Exception as e:
+            reason = "response error " + type(e).__name__
+        print(f"{label}: attempt {attempt}/3 failed ({reason})", flush=True)
+        if not retry or attempt == 3:
+            raise FetchError(label + ": " + reason) from None
+        time.sleep(3 * attempt)
+
+def rows(endpoint, **params):
+    out = []
+    for page in range(1, 15):
+        items, total = request_page(endpoint, page, params)
         out.extend(items)
         if len(out) >= total:
             return out
         if not items:
             break
-    fail("Incomplete AirKorea response.")
+    raise FetchError("Incomplete AirKorea response.")
 
 def region(name):
     name = str(name or "").strip().split(" ")[0]
@@ -94,16 +119,58 @@ def build(stations, observations, now):
             break
     return out
 
+def read_previous():
+    try:
+        value = json.loads(FILE.read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+def catalog_for(previous, now):
+    catalog = previous.get("stationCatalog") or []
+    stamp = previous.get("catalogFetchedAt")
+    try:
+        age = (now - datetime.fromisoformat(stamp)).total_seconds()
+        if catalog and 0 <= age < 7*86400:
+            print("Using cached official station catalog:",len(catalog))
+            return catalog, stamp
+    except (ValueError, TypeError):
+        pass
+    try:
+        fetched = rows("MsrstnInfoInqireSvc/getMsrstnList")
+        catalog = [{k:s.get(k) for k in ("stationName","addr","dmX","dmY")} for s in fetched if s.get("stationName") and s.get("dmX") and s.get("dmY")]
+        if not catalog:
+            raise FetchError("No station coordinates")
+        return catalog, now.isoformat()
+    except FetchError as e:
+        print("Station list refresh failed:",str(e),flush=True)
+        if previous.get("stationCatalog"):
+            return previous["stationCatalog"], stamp
+        catalog = [{"stationName":s.get("station"),"addr":s.get("region"),"dmX":s.get("lat"),"dmY":s.get("lon")} for s in previous.get("stations",[])]
+        if catalog:
+            print("Using previously verified station coordinates:",len(catalog),flush=True)
+            return catalog, None
+        raise
+
 def main():
     if not KEY:
         fail("Set repository Actions secret AIRKOREA_SERVICE_KEY before running.")
-    stations = rows("MsrstnInfoInqireSvc/getMsrstnList")
-    observations = rows("ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty", sidoName="전국", ver="1.3")
-    now = datetime.now(timezone.utc)
+    previous = read_previous()
+    try:
+        observations = rows("ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty", sidoName="전국", ver="1.3")
+        now = datetime.now(timezone.utc)
+        stations, stamp = catalog_for(previous, now)
+    except FetchError as e:
+        fail("AirKorea unavailable; preserving previous measurements. " + str(e))
     result = build(stations, observations, now)
     if not result:
         fail("No valid paired observations, keeping previously published file.")
-    FILE.write_text(json.dumps({"source":"한국환경공단 에어코리아","fetchedAt":now.isoformat(),"stations":result},ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+    key = lambda s: (s["region"],s["station"],s["lat"],s["lon"])
+    result.sort(key=key)
+    if result == sorted(previous.get("stations",[]),key=key) and stations == previous.get("stationCatalog") and stamp == previous.get("catalogFetchedAt"):
+        print("Measurements unchanged; no publication needed.")
+        return
+    FILE.write_text(json.dumps({"source":"한국환경공단 에어코리아","fetchedAt":now.isoformat(),"catalogFetchedAt":stamp,"stationCatalog":stations,"stations":result},ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print("Published station count:",len(result))
 
 if __name__ == "__main__":
